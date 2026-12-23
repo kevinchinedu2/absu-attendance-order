@@ -345,7 +345,7 @@
       const objects = [];
       const addObj = (bodyBytes) => {
         objects.push(bodyBytes);
-        return objects.length; // 1-indexed object number
+        return objects.length; 
       };
 
       const catalogId = addObj(stringToBytes("<< /Type /Catalog /Pages 2 0 R >>"));
