@@ -78,7 +78,7 @@
     return String(name || "User").trim().split(/\s+/)[0];
   }
 
-  // SHA-256 via Web Crypto with pure-JS deterministic fallback for file:// origins
+  
   async function sha256Hex(message) {
     const input = String(message || "");
     if (window.crypto && window.crypto.subtle) {
@@ -88,7 +88,7 @@
         .map((b) => b.toString(16).padStart(2, "0"))
         .join("");
     }
-    // Lightweight non-crypto fallback only when Web Crypto is unavailable
+    
     let h1 = 0xdeadbeef ^ input.length;
     let h2 = 0x41c6ce57 ^ input.length;
     for (let i = 0; i < input.length; i++) {
@@ -146,9 +146,7 @@
     return `ABSU-${prefix}-${stamp}${rand}`;
   }
 
-  /* ----------------------------------------------------------------------
-   * Users, Records & Drafts Storage
-   * ---------------------------------------------------------------------- */
+  
   function getUsers() {
     return loadJSON(STORAGE_KEYS.USERS, []);
   }
@@ -193,9 +191,7 @@
     return Number(map[user.session] || 0);
   }
 
-  /* ----------------------------------------------------------------------
-   * Theme Management (Light / Dark Mode)
-   * ---------------------------------------------------------------------- */
+  
   function applyTheme(theme) {
     const clean = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", clean);
@@ -224,9 +220,7 @@
     toast(next === "dark" ? "Dark mode enabled" : "Light mode enabled", "info");
   }
 
-  /* ----------------------------------------------------------------------
-   * Faculty / Department Dynamic Selects
-   * ---------------------------------------------------------------------- */
+  
   function populateFacultySelect(selectEl, selectedFaculty) {
     const names = Object.keys(DATA.faculties);
     selectEl.innerHTML =
@@ -267,9 +261,7 @@
         .join("");
   }
 
-  /* ----------------------------------------------------------------------
-   * Modal Helpers & Camera Cleanup
-   * ---------------------------------------------------------------------- */
+  
   function stopCameraStream() {
     if (state.activeStream) {
       state.activeStream.getTracks().forEach((t) => t.stop());
@@ -302,9 +294,7 @@
     root.onclick = null;
   }
 
-  /* ----------------------------------------------------------------------
-   * Auth Views (Login & Register)
-   * ---------------------------------------------------------------------- */
+  
   function initAuthFormOptions() {
     populateSimpleSelect($("#reg-session"), DATA.sessions, "Select session...", "2026/2027");
     populateFacultySelect($("#reg-faculty"), "");
@@ -475,9 +465,7 @@
     $("#nav-profile-name").textContent = firstName(u.name);
   }
 
-  /* ----------------------------------------------------------------------
-   * Navigation & Dropdown Menu
-   * ---------------------------------------------------------------------- */
+  
   function closeDropdown() {
     const dd = $("#menu-dropdown");
     const btn = $("#menu-dropdown-btn");
@@ -521,9 +509,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* ----------------------------------------------------------------------
-   * Signature Pad Widget
-   * ---------------------------------------------------------------------- */
+  
   function attachSignaturePad(canvasId, clearBtnId) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return { isEmpty: () => true, toDataURL: () => "" };
@@ -601,12 +587,7 @@
     };
   }
 
-  /* ----------------------------------------------------------------------
-   * Verification Engine (Strict ABSU Uturu Geofence + Camera Scan)
-   * Supports BOTH orders:
-   *   - Lecturer / Course Rep: ["location", "camera"]
-   *   - Student Attendance:    ["camera", "location"]
-   * ---------------------------------------------------------------------- */
+  
   function startVerificationWorkflow({ title, sequence, onVerified }) {
     const result = {
       location: null,
@@ -890,9 +871,7 @@
     runStep();
   }
 
-  /* ----------------------------------------------------------------------
-   * VIEW 1: Dashboard (4 Large Buttons Side by Side)
-   * ---------------------------------------------------------------------- */
+  
   function renderDashboard(main) {
     const u = state.currentUser;
     const records = getUserRecords();
@@ -998,9 +977,7 @@
     bindRecordCardActions(main);
   }
 
-  /* ----------------------------------------------------------------------
-   * VIEW 2: Lecturers Module (Location FIRST -> Camera Scan SECOND)
-   * ---------------------------------------------------------------------- */
+  
   function renderLecturerView(main) {
     const u = state.currentUser;
     main.innerHTML = `
@@ -1174,9 +1151,7 @@
     });
   }
 
-  /* ----------------------------------------------------------------------
-   * VIEW 3: Student Attendance Module (Camera FIRST -> Location SECOND)
-   * ---------------------------------------------------------------------- */
+  
   function renderStudentView(main) {
     const u = state.currentUser;
     main.innerHTML = `
@@ -1329,12 +1304,7 @@
     });
   }
 
-  /* ----------------------------------------------------------------------
-   * VIEW 4: Course Rep / Assistant Course Rep Module
-   * Two-stage workflow:
-   *   1) Create daily schedule draft (select/type courses, dept, level, date)
-   *   2) End-of-day: check lecturers who attended -> Verify & Lock -> PDF
-   * ---------------------------------------------------------------------- */
+  
   function renderCourseRepView(main) {
     const u = state.currentUser;
     const drafts = getUserDrafts();
@@ -1670,9 +1640,7 @@
     );
   }
 
-  /* ----------------------------------------------------------------------
-   * VIEW 5: History (Immutable Locked Records + PDF Download)
-   * ---------------------------------------------------------------------- */
+  
   function renderRecordCardHTML(r) {
     const typeLabel =
       r.type === "lecturer"
@@ -1932,9 +1900,7 @@
     bindRecordCardActions(main);
   }
 
-  /* ----------------------------------------------------------------------
-   * VIEW 6: Profile (Editable ONLY TWICE per academic session)
-   * ---------------------------------------------------------------------- */
+  
   function renderProfileView(main) {
     const u = state.currentUser;
     const used = getEditsUsedForSession(u);
@@ -2073,9 +2039,7 @@
     });
   }
 
-  /* ----------------------------------------------------------------------
-   * VIEW 7: Settings Page (Includes Dark / Light Mode Toggle Button)
-   * ---------------------------------------------------------------------- */
+  
   function renderSettingsView(main) {
     const u = state.currentUser;
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -2162,9 +2126,7 @@
     });
   }
 
-  /* ----------------------------------------------------------------------
-   * VIEW 8: About Page
-   * ---------------------------------------------------------------------- */
+  
   function renderAboutView(main) {
     main.innerHTML = `
       <div class="view-header">
@@ -2215,9 +2177,7 @@
     `;
   }
 
-  /* ----------------------------------------------------------------------
-   * Global Event Delegation & Bootstrap
-   * ---------------------------------------------------------------------- */
+  
   function bindGlobalEvents() {
     // Theme button on Auth screens
     $("#auth-theme-btn").addEventListener("click", toggleTheme);
