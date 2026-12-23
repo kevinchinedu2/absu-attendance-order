@@ -1,10 +1,4 @@
-/* ==========================================================================
-   Abia State University, Uturu (ABSU) — Attendance Order
-   Neumorphic Design System (Light Auth, Slate-Tinted Dashboard, Dark Mode)
-   ========================================================================== */
-
 :root {
-  /* Auth screens: bright soft cool-white neumorphic palette matching reference */
   --auth-bg: #eef2f7;
   --auth-card: #f6f8fc;
   --auth-shadow-dark: rgba(163, 177, 198, 0.45);
@@ -12,7 +6,7 @@
   --auth-inset-dark: rgba(163, 177, 198, 0.36);
   --auth-inset-light: rgba(255, 255, 255, 0.95);
 
-  /* Dashboard: slightly darker cool slate tint of the same colour family */
+  
   --bg: #d9e1eb;
   --bg-accent: #cfd8e4;
   --surface: #e3e9f2;
@@ -21,14 +15,12 @@
   --shadow-dark: rgba(138, 153, 175, 0.56);
   --shadow-light: rgba(255, 255, 255, 0.86);
 
-  /* Typography & Ink */
   --text: #1c2836;
   --text-secondary: #4e5e71;
   --text-muted: #6c7c8e;
   --placeholder: #8392a4;
   --divider: rgba(28, 40, 54, 0.10);
 
-  /* Institutional Academic Accent (ABSU Deep Forest Teal & Steel Slate) */
   --accent: #1d6f5c;
   --accent-hover: #175c4c;
   --accent-soft: rgba(29, 111, 92, 0.12);
@@ -36,7 +28,6 @@
   --primary-slate: #2b445e;
   --primary-slate-soft: rgba(43, 68, 94, 0.11);
 
-  /* Status tokens */
   --success: #187a58;
   --success-bg: rgba(24, 122, 88, 0.12);
   --warning: #a66a10;
@@ -46,7 +37,6 @@
   --info: #25638b;
   --info-bg: rgba(37, 99, 139, 0.12);
 
-  /* Radii & Shadows */
   --radius-xl: 24px;
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -66,7 +56,6 @@
   --transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Dark Mode Palette (cool deep slate — no purple accents) */
 html[data-theme="dark"] {
   --auth-bg: #18202b;
   --auth-card: #1f2937;
@@ -142,9 +131,7 @@ img {
   display: none !important;
 }
 
-/* ==========================================================================
-   AUTH LAYOUT (Login & Register — soft neumorphic card matching reference)
-   ========================================================================== */
+
 .auth-screen {
   min-height: 100vh;
   display: flex;
@@ -158,7 +145,7 @@ img {
   transition: background-color 0.25s ease;
 }
 
-/* Subtle decorative soft circles echoing the reference background */
+
 .auth-screen::before,
 .auth-screen::after {
   content: "";
@@ -504,9 +491,6 @@ img {
   color: var(--accent);
 }
 
-/* ==========================================================================
-   APP SHELL (Dashboard & inner modules — darker slate tint of same color)
-   ========================================================================== */
 .app-shell {
   min-height: 100vh;
   background: var(--bg);
@@ -738,7 +722,6 @@ img {
   margin: 6px 8px;
 }
 
-/* Main Content Container */
 .main-content {
   width: 100%;
   max-width: 1180px;
@@ -747,7 +730,6 @@ img {
   flex: 1;
 }
 
-/* View Header */
 .view-header {
   display: flex;
   flex-wrap: wrap;
@@ -795,9 +777,6 @@ img {
   color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   DASHBOARD — Four Large Side-by-Side Buttons
-   ========================================================================== */
 .welcome-banner {
   background: var(--surface);
   border-radius: var(--radius-xl);
@@ -964,9 +943,6 @@ img {
   margin: 0 0 14px;
 }
 
-/* ==========================================================================
-   NEUMORPHIC PANELS, FORMS & BUTTONS (Dashboard inner pages)
-   ========================================================================== */
 .neu-panel {
   background: var(--surface);
   border-radius: var(--radius-xl);
@@ -1128,7 +1104,6 @@ img {
   width: 100%;
 }
 
-/* Signature Canvas */
 .sig-wrap {
   border-radius: 15px;
   background: #ffffff;
@@ -1168,7 +1143,6 @@ img {
   color: var(--text-muted);
 }
 
-/* Sequence Steps Card */
 .steps-list {
   display: flex;
   flex-direction: column;
@@ -1213,7 +1187,6 @@ img {
   color: var(--text-secondary);
 }
 
-/* Status Pill */
 .pill {
   display: inline-flex;
   align-items: center;
@@ -1231,7 +1204,6 @@ img {
 .pill-info    { background: var(--info-bg);    color: var(--info); }
 .pill-slate   { background: var(--primary-slate-soft); color: var(--primary-slate); }
 
-/* Course Rep Quick Picker & Course Rows */
 .course-adder-box {
   background: var(--surface-inset);
   border-radius: 16px;
@@ -1362,9 +1334,6 @@ img {
   color: var(--accent);
 }
 
-/* ==========================================================================
-   HISTORY LIST & FILTERS
-   ========================================================================== */
 .history-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -1517,9 +1486,6 @@ img {
   font-size: 13px;
 }
 
-/* ==========================================================================
-   PROFILE & SETTINGS
-   ========================================================================== */
 .profile-banner {
   display: flex;
   flex-wrap: wrap;
@@ -1581,7 +1547,6 @@ img {
   color: var(--text-secondary);
 }
 
-/* Neumorphic Toggle Switch */
 .toggle-switch {
   position: relative;
   width: 62px;
@@ -1615,9 +1580,6 @@ img {
   background: #ffffff;
 }
 
-/* ==========================================================================
-   MODAL: Verification Flow (Location + Camera Biometric Scan) & Record Detail
-   ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1686,7 +1648,6 @@ img {
   color: var(--danger);
 }
 
-/* Verification Stepper */
 .verify-stepper {
   display: flex;
   align-items: center;
@@ -1728,7 +1689,6 @@ img {
   box-shadow: none;
 }
 
-/* Camera Frame & Scan Animation */
 .camera-stage {
   position: relative;
   width: 100%;
@@ -1852,7 +1812,6 @@ img {
   display: inline-block;
 }
 
-/* Detail Media Pair */
 .detail-media-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1886,7 +1845,6 @@ img {
   border-radius: 8px;
 }
 
-/* Toast Notifications */
 .toast-container {
   position: fixed;
   bottom: 20px;
@@ -1919,7 +1877,6 @@ img {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Footer */
 .app-footer {
   text-align: center;
   padding: 18px 24px 28px;
@@ -1927,9 +1884,6 @@ img {
   color: var(--text-muted);
 }
 
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS
-   ========================================================================== */
 @media (max-width: 980px) {
   .four-tile-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
