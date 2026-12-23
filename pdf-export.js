@@ -1,7 +1,3 @@
-/**
- * Zero-dependency pure JavaScript PDF 1.4 generator for ABSU Attendance Order.
- * Generates genuine downloadable .pdf files offline with embedded JPEG photo & signature.
- */
 (function () {
   function sanitizeText(str) {
     if (str == null) return "";
@@ -146,7 +142,6 @@
         ops.push(`${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`);
       };
 
-      // Background subtle border
       strokeRect(20, 20, pageW - 40, pageH - 40, 1, 0.78, 0.83, 0.89);
 
       // Header Banner (deep slate-navy matching ABSU Attendance Order theme)
@@ -165,14 +160,14 @@
           : `${(record.repRole || "COURSE REP").toUpperCase()} ORDER`;
       pushText(margin + 20, pageH - 108, typeLabel, 9, "F2", 0.65, 0.92, 0.82);
 
-      // Locked badge top-right inside banner
+ 
       fillRect(pageW - margin - 134, pageH - 104, 118, 30, 0.21, 0.52, 0.44);
       pushText(pageW - margin - 121, pageH - 86, "VERIFIED & LOCKED", 8, "F2", 1, 1, 1);
       pushText(pageW - margin - 121, pageH - 97, "IMMUTABLE RECORD", 6.5, "F1", 0.88, 0.97, 0.93);
 
       let y = pageH - 152;
 
-      // Record ID Strip
+      
       fillRect(margin, y - 16, contentW, 24, 0.94, 0.96, 0.98);
       strokeRect(margin, y - 16, contentW, 24, 0.6, 0.82, 0.86, 0.91);
       pushText(margin + 12, y - 7, `Record ID: ${record.id}`, 8.5, "F2", 0.14, 0.22, 0.31);
@@ -220,10 +215,10 @@
         y -= 34;
       }
 
-      // Course Rep checklist table
+      
       if (record.type === "courserep" && Array.isArray(record.courses)) {
         drawSectionTitle("Daily Course Attendance Checklist");
-        // Table header
+        
         fillRect(margin, y - 4, contentW, 20, 0.90, 0.93, 0.96);
         pushText(margin + 8, y + 3, "Code", 8.5, "F2", 0.14, 0.22, 0.31);
         pushText(margin + 78, y + 3, "Course Title", 8.5, "F2", 0.14, 0.22, 0.31);
@@ -255,7 +250,7 @@
         y -= 12;
       }
 
-      // Geolocation Verification Section
+      
       drawSectionTitle("Location & Biometric Verification");
       const loc = record.location || {};
       const coords =
@@ -276,23 +271,23 @@
       drawFieldRow("Integrity Hash", (record.hash || "LOCKED").slice(0, 32), 265, 240);
       y -= 38;
 
-      // Photo + Signature boxes side by side
+      
       const boxH = 148;
       const boxW = (contentW - 22) / 2;
       const imgBoxY = Math.max(104, y - boxH);
 
-      // Left box: Captured Photo
+      
       fillRect(margin, imgBoxY, boxW, boxH, 0.96, 0.97, 0.99);
       strokeRect(margin, imgBoxY, boxW, boxH, 0.7, 0.78, 0.83, 0.89);
       pushText(margin + 10, imgBoxY + boxH - 15, "VERIFIED PHOTO CAPTURE", 7.8, "F2", 0.35, 0.42, 0.50);
 
-      // Right box: Digital Signature
+      
       const sigBoxX = margin + boxW + 22;
       fillRect(sigBoxX, imgBoxY, boxW, boxH, 1, 1, 1);
       strokeRect(sigBoxX, imgBoxY, boxW, boxH, 0.7, 0.78, 0.83, 0.89);
       pushText(sigBoxX + 10, imgBoxY + boxH - 15, "DIGITAL SIGNATURE", 7.8, "F2", 0.35, 0.42, 0.50);
 
-      // Place images respecting aspect ratio
+      
       if (photoBytes) {
         const pd = getJpegDimensions(photoBytes);
         const maxIW = boxW - 20;
@@ -321,7 +316,7 @@
         pushText(sigBoxX + 58, imgBoxY + 64, "[No signature image]", 8.5, "F1", 0.55, 0.6, 0.66);
       }
 
-      // Footer
+      
       drawLine(margin, 66, margin + contentW, 66, 0.6, 0.78, 0.83, 0.89);
       pushText(
         margin,
@@ -344,7 +339,7 @@
         0.62
       );
 
-      // Assemble PDF 1.4 binary objects
+      
       const contentStream = ops.join("\n");
       const contentBytes = stringToBytes(contentStream);
 
@@ -357,7 +352,7 @@
       const catalogId = addObj(stringToBytes("<< /Type /Catalog /Pages 2 0 R >>"));
       const pagesId = addObj(stringToBytes("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
 
-      // Reserve slots for page, fonts, content, optional images
+      
       const pageObjIdx = objects.length;
       objects.push(null); // 3 0 R
       const f1Id = addObj(stringToBytes("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"));
@@ -395,7 +390,7 @@
         `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /Font << /F1 ${f1Id} 0 R /F2 ${f2Id} 0 R >> ${xobjDict} >> /Contents ${contentId} 0 R >>`
       );
 
-      // Build final PDF bytes with xref table
+      
       const chunks = [stringToBytes("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n")];
       let offset = chunks[0].length;
       const offsets = [0];
