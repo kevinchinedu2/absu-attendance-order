@@ -1,7 +1,3 @@
-/**
- * Abia State University, Uturu (ABSU) — Attendance Order
- * Main client-side application controller.
- */
 (function () {
   "use strict";
 
@@ -28,9 +24,7 @@
     selectedDraftId: null,
   };
 
-  /* ----------------------------------------------------------------------
-   * Utilities: DOM, Storage, Hashing, Geofencing
-   * ---------------------------------------------------------------------- */
+  
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
