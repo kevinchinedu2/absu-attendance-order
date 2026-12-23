@@ -40,7 +40,6 @@
   }
 
   function getJpegDimensions(bytes) {
-    // Parse JPEG SOF0/SOF2 markers to retrieve real width & height
     let i = 2;
     while (i < bytes.length - 8) {
       if (bytes[i] !== 0xff) {
