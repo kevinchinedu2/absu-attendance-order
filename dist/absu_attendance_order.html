@@ -1,0 +1,5239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Order — Abia State University, Uturu</title>
+  <meta name="description" content="Official digital Attendance Order for Abia State University, Uturu (ABSU). Geofenced campus verification, biometric photo capture, course rep tracking, and immutable PDF records." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d6f5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L3 6v6c0 5.5 3.8 10.2 9 11 5.2-.8 9-5.5 9-11V6l-9-4z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E" />
+  <style>
+/* ==========================================================================
+   Abia State University, Uturu (ABSU) — Attendance Order
+   Neumorphic Design System (Light Auth, Slate-Tinted Dashboard, Dark Mode)
+   ========================================================================== */
+
+:root {
+  /* Auth screens: bright soft cool-white neumorphic palette matching reference */
+  --auth-bg: #eef2f7;
+  --auth-card: #f6f8fc;
+  --auth-shadow-dark: rgba(163, 177, 198, 0.45);
+  --auth-shadow-light: rgba(255, 255, 255, 0.96);
+  --auth-inset-dark: rgba(163, 177, 198, 0.36);
+  --auth-inset-light: rgba(255, 255, 255, 0.95);
+
+  /* Dashboard: slightly darker cool slate tint of the same colour family */
+  --bg: #d9e1eb;
+  --bg-accent: #cfd8e4;
+  --surface: #e3e9f2;
+  --surface-raised: #e8edf5;
+  --surface-inset: #d4dde8;
+  --shadow-dark: rgba(138, 153, 175, 0.56);
+  --shadow-light: rgba(255, 255, 255, 0.86);
+
+  /* Typography & Ink */
+  --text: #1c2836;
+  --text-secondary: #4e5e71;
+  --text-muted: #6c7c8e;
+  --placeholder: #8392a4;
+  --divider: rgba(28, 40, 54, 0.10);
+
+  /* Institutional Academic Accent (ABSU Deep Forest Teal & Steel Slate) */
+  --accent: #1d6f5c;
+  --accent-hover: #175c4c;
+  --accent-soft: rgba(29, 111, 92, 0.12);
+  --accent-ink: #ffffff;
+  --primary-slate: #2b445e;
+  --primary-slate-soft: rgba(43, 68, 94, 0.11);
+
+  /* Status tokens */
+  --success: #187a58;
+  --success-bg: rgba(24, 122, 88, 0.12);
+  --warning: #a66a10;
+  --warning-bg: rgba(166, 106, 16, 0.12);
+  --danger: #b83737;
+  --danger-bg: rgba(184, 55, 55, 0.12);
+  --info: #25638b;
+  --info-bg: rgba(37, 99, 139, 0.12);
+
+  /* Radii & Shadows */
+  --radius-xl: 24px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+
+  --neu-out: 9px 9px 20px var(--shadow-dark), -9px -9px 20px var(--shadow-light);
+  --neu-out-sm: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+  --neu-in: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+  --neu-in-sm: inset 2.5px 2.5px 6px var(--shadow-dark), inset -2.5px -2.5px 6px var(--shadow-light);
+
+  --auth-neu-out: 12px 12px 28px var(--auth-shadow-dark), -12px -12px 28px var(--auth-shadow-light);
+  --auth-neu-btn: 6px 6px 14px var(--auth-shadow-dark), -6px -6px 14px var(--auth-shadow-light);
+  --auth-neu-in: inset 3px 3px 7px var(--auth-inset-dark), inset -3px -3px 7px var(--auth-inset-light);
+
+  --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Dark Mode Palette (cool deep slate — no purple accents) */
+html[data-theme="dark"] {
+  --auth-bg: #18202b;
+  --auth-card: #1f2937;
+  --auth-shadow-dark: rgba(8, 12, 18, 0.68);
+  --auth-shadow-light: rgba(50, 64, 84, 0.36);
+  --auth-inset-dark: rgba(8, 12, 18, 0.62);
+  --auth-inset-light: rgba(50, 64, 84, 0.32);
+
+  --bg: #171f2a;
+  --bg-accent: #131a24;
+  --surface: #202a38;
+  --surface-raised: #243040;
+  --surface-inset: #19222e;
+  --shadow-dark: rgba(7, 10, 16, 0.72);
+  --shadow-light: rgba(52, 66, 86, 0.36);
+
+  --text: #e7eef6;
+  --text-secondary: #b1bfd0;
+  --text-muted: #8b9bb0;
+  --placeholder: #728399;
+  --divider: rgba(231, 238, 246, 0.10);
+
+  --accent: #2ea588;
+  --accent-hover: #258d74;
+  --accent-soft: rgba(46, 165, 136, 0.16);
+  --accent-ink: #0a1914;
+  --primary-slate: #7ca4cc;
+  --primary-slate-soft: rgba(124, 164, 204, 0.16);
+
+  --success: #3cc091;
+  --success-bg: rgba(60, 192, 145, 0.15);
+  --warning: #e6a944;
+  --warning-bg: rgba(230, 169, 68, 0.15);
+  --danger: #ec6d6d;
+  --danger-bg: rgba(236, 109, 109, 0.16);
+  --info: #5eaee0;
+  --info-bg: rgba(94, 174, 224, 0.15);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   AUTH LAYOUT (Login & Register — soft neumorphic card matching reference)
+   ========================================================================== */
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  background: var(--auth-bg);
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease;
+}
+
+/* Subtle decorative soft circles echoing the reference background */
+.auth-screen::before,
+.auth-screen::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  background: var(--auth-bg);
+  box-shadow: var(--auth-neu-out);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-screen::before {
+  width: 220px;
+  height: 220px;
+  top: -70px;
+  left: -70px;
+  opacity: 0.7;
+}
+
+.auth-screen::after {
+  width: 260px;
+  height: 260px;
+  bottom: -90px;
+  right: -80px;
+  opacity: 0.7;
+}
+
+.auth-brand-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.auth-brand-top .absu-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 390px;
+  background: var(--auth-card);
+  border-radius: 26px;
+  padding: 36px 28px 30px;
+  box-shadow: var(--auth-neu-out);
+  transition: max-width 0.25s ease, background-color 0.25s ease;
+}
+
+.auth-card.auth-card-wide {
+  max-width: 640px;
+}
+
+.auth-avatar-ring {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--auth-card);
+  box-shadow: var(--auth-neu-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.auth-avatar-ring::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  box-shadow: var(--auth-neu-in);
+  pointer-events: none;
+}
+
+.auth-avatar-ring svg {
+  width: 34px;
+  height: 34px;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 1;
+}
+
+.auth-title {
+  margin: 0;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.auth-subtitle {
+  margin: 5px 0 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.auth-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.auth-form-grid.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.auth-form-grid .span-2 {
+  grid-column: 1 / -1;
+}
+
+.neu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.neu-field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding-left: 6px;
+}
+
+.neu-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.neu-input-wrap .field-icon {
+  position: absolute;
+  left: 14px;
+  width: 17px;
+  height: 17px;
+  color: var(--text-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.neu-input-wrap input,
+.neu-input-wrap select,
+.neu-input-wrap textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  border-radius: 14px;
+  background: var(--auth-card);
+  box-shadow: var(--auth-neu-in);
+  padding: 12px 14px 12px 42px;
+  font-size: 13.5px;
+  color: var(--text);
+  transition: box-shadow var(--transition), background-color var(--transition);
+}
+
+.neu-input-wrap.no-icon input,
+.neu-input-wrap.no-icon select,
+.neu-input-wrap.no-icon textarea {
+  padding-left: 15px;
+}
+
+.neu-input-wrap input::placeholder,
+.neu-input-wrap textarea::placeholder {
+  color: var(--placeholder);
+}
+
+.neu-input-wrap input:focus,
+.neu-input-wrap select:focus,
+.neu-input-wrap textarea:focus {
+  box-shadow: var(--auth-neu-in), 0 0 0 2px var(--accent-soft);
+}
+
+.neu-input-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c7c8e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.pw-toggle:hover {
+  color: var(--text);
+}
+
+.auth-row-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  margin: 2px 2px 4px;
+  gap: 8px;
+}
+
+.auth-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.auth-checkbox input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--info);
+  font-weight: 500;
+  font-size: 12.5px;
+  padding: 2px 4px;
+  text-decoration: none;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 14px;
+  background: var(--auth-card);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14.5px;
+  box-shadow: var(--auth-neu-btn);
+  transition: transform var(--transition), box-shadow var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.auth-submit-btn:hover {
+  transform: translateY(-1px);
+  color: var(--accent);
+}
+
+.auth-submit-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--auth-neu-in);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 14px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--divider);
+}
+
+.auth-switch-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.auth-alert {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  line-height: 1.4;
+}
+
+.auth-alert.error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.auth-alert.success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.auth-theme-pill {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--auth-card);
+  box-shadow: var(--auth-neu-btn);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition);
+}
+
+.auth-theme-pill:hover {
+  transform: scale(1.06);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   APP SHELL (Dashboard & inner modules — darker slate tint of same color)
+   ========================================================================== */
+.app-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--divider);
+  padding: 12px 24px;
+}
+
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  border-radius: 12px;
+  text-align: left;
+  transition: opacity var(--transition);
+}
+
+.brand-btn:hover {
+  opacity: 0.85;
+}
+
+.brand-crest {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.brand-crest svg {
+  width: 24px;
+  height: 24px;
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.brand-school {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-pill-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: none;
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.icon-pill-btn:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.icon-pill-btn:active {
+  box-shadow: var(--neu-in-sm);
+  transform: translateY(0);
+}
+
+.profile-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+  padding: 5px 14px 5px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  transition: transform var(--transition), box-shadow var(--transition), color var(--transition);
+}
+
+.profile-pill-btn:hover {
+  transform: translateY(-1px);
+  color: var(--accent);
+}
+
+.profile-pill-btn:active {
+  box-shadow: var(--neu-in-sm);
+}
+
+.profile-initials {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dropdown-wrap {
+  position: relative;
+}
+
+.dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+  padding: 0 13px;
+  height: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  transition: transform var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.dropdown-trigger:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.dropdown-trigger[aria-expanded="true"] {
+  box-shadow: var(--neu-in-sm);
+  color: var(--accent);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 210px;
+  background: var(--surface-raised);
+  border-radius: 16px;
+  box-shadow: var(--neu-out);
+  border: 1px solid var(--divider);
+  padding: 8px;
+  z-index: 60;
+  animation: popIn 0.16s ease-out;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.dropdown-item:hover {
+  background: var(--surface-inset);
+  color: var(--accent);
+}
+
+.dropdown-item.danger {
+  color: var(--danger);
+}
+
+.dropdown-item.danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.dropdown-sep {
+  height: 1px;
+  background: var(--divider);
+  margin: 6px 8px;
+}
+
+/* Main Content Container */
+.main-content {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+  flex: 1;
+}
+
+/* View Header */
+.view-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.view-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 0;
+  margin-bottom: 4px;
+  width: fit-content;
+}
+
+.back-btn:hover {
+  color: var(--accent);
+}
+
+.page-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   DASHBOARD — Four Large Side-by-Side Buttons
+   ========================================================================== */
+.welcome-banner {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--neu-out);
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.welcome-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.welcome-meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.campus-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  box-shadow: var(--neu-in-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.campus-status-chip .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.four-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dash-tile {
+  position: relative;
+  border: none;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--neu-out);
+  padding: 28px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 218px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+  overflow: hidden;
+}
+
+.dash-tile:hover {
+  transform: translateY(-5px);
+}
+
+.dash-tile:active {
+  transform: translateY(-1px);
+  box-shadow: var(--neu-in);
+}
+
+.tile-icon-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  color: var(--accent);
+  transition: transform 0.22s ease;
+}
+
+.dash-tile:hover .tile-icon-circle {
+  transform: scale(1.06);
+}
+
+.tile-icon-circle svg {
+  width: 28px;
+  height: 28px;
+}
+
+.dash-tile.tile-student .tile-icon-circle {
+  color: var(--info);
+}
+
+.dash-tile.tile-rep .tile-icon-circle {
+  color: var(--warning);
+}
+
+.dash-tile.tile-history .tile-icon-circle {
+  color: var(--primary-slate);
+}
+
+.tile-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+
+.tile-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.45;
+  flex: 1;
+}
+
+.tile-footer {
+  margin-top: 16px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.dash-tile.tile-student .tile-footer { color: var(--info); }
+.dash-tile.tile-rep .tile-footer { color: var(--warning); }
+.dash-tile.tile-history .tile-footer { color: var(--primary-slate); }
+
+.tile-badge {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  box-shadow: var(--neu-in-sm);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.dash-recent-strip {
+  margin-top: 28px;
+}
+
+.section-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 14px;
+}
+
+/* ==========================================================================
+   NEUMORPHIC PANELS, FORMS & BUTTONS (Dashboard inner pages)
+   ========================================================================== */
+.neu-panel {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--neu-out);
+  padding: 26px;
+}
+
+.neu-panel + .neu-panel {
+  margin-top: 22px;
+}
+
+.module-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid .span-2 {
+  grid-column: 1 / -1;
+}
+
+.app-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-field label {
+  font-size: 12.2px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding-left: 4px;
+}
+
+.app-input,
+.app-select,
+.app-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: var(--neu-in-sm);
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: var(--text);
+  transition: box-shadow var(--transition);
+}
+
+.app-textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.app-input::placeholder,
+.app-textarea::placeholder {
+  color: var(--placeholder);
+}
+
+.app-input:focus,
+.app-select:focus,
+.app-textarea:focus {
+  box-shadow: var(--neu-in-sm), 0 0 0 2px var(--accent-soft);
+}
+
+.app-input:disabled,
+.app-select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.app-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c7c8e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 13px;
+  padding: 11px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), opacity var(--transition);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-neu {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--neu-out-sm);
+}
+
+.btn-neu:hover:not(:disabled) {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-neu:active:not(:disabled) {
+  box-shadow: var(--neu-in-sm);
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 4px 4px 12px var(--shadow-dark), -2px -2px 8px var(--shadow-light);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  box-shadow: var(--neu-out-sm);
+}
+
+.btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 8px 13px;
+  font-size: 12.2px;
+  border-radius: 10px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Signature Canvas */
+.sig-wrap {
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: var(--neu-in-sm);
+  padding: 8px;
+  position: relative;
+}
+
+.sig-canvas {
+  width: 100%;
+  height: 150px;
+  display: block;
+  border-radius: 10px;
+  cursor: crosshair;
+  touch-action: none;
+  background: #ffffff;
+}
+
+.sig-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 20px;
+  right: 20px;
+  border-top: 1px dashed rgba(108, 124, 142, 0.35);
+  pointer-events: none;
+  font-size: 11px;
+  color: #8392a4;
+  padding-top: 4px;
+}
+
+.sig-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Sequence Steps Card */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--neu-in-sm);
+}
+
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-row strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.step-row span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Status Pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill-success { background: var(--success-bg); color: var(--success); }
+.pill-warning { background: var(--warning-bg); color: var(--warning); }
+.pill-danger  { background: var(--danger-bg);  color: var(--danger); }
+.pill-info    { background: var(--info-bg);    color: var(--info); }
+.pill-slate   { background: var(--primary-slate-soft); color: var(--primary-slate); }
+
+/* Course Rep Quick Picker & Course Rows */
+.course-adder-box {
+  background: var(--surface-inset);
+  border-radius: 16px;
+  box-shadow: var(--neu-in-sm);
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.course-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.course-chip {
+  border: none;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+  padding: 5px 12px;
+  font-size: 11.8px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: transform var(--transition), color var(--transition);
+}
+
+.course-chip:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.course-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.course-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+}
+
+.course-item-info {
+  min-width: 0;
+}
+
+.course-item-code {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.course-item-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.course-item-lecturer {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.draft-card {
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--neu-out-sm);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.draft-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--surface-inset);
+  margin-top: 9px;
+}
+
+.draft-check-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+}
+
+.draft-check-label input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.role-switch-group {
+  display: flex;
+  gap: 10px;
+}
+
+.role-switch-btn {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+}
+
+.role-switch-btn.active {
+  box-shadow: var(--neu-in-sm);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   HISTORY LIST & FILTERS
+   ========================================================================== */
+.history-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--surface-inset);
+  box-shadow: var(--neu-in-sm);
+  padding: 5px;
+  border-radius: 14px;
+}
+
+.filter-tab {
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+}
+
+.filter-tab.active {
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+  color: var(--accent);
+}
+
+.search-box {
+  position: relative;
+  min-width: 240px;
+  flex: 1;
+  max-width: 340px;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  padding-left: 38px;
+}
+
+.record-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.record-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--neu-out-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.record-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.record-card-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.record-card-meta {
+  font-size: 12.3px;
+  color: var(--text-secondary);
+  margin: 3px 0 0;
+}
+
+.record-details-mini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--surface-inset);
+  box-shadow: var(--neu-in-sm);
+  font-size: 12px;
+}
+
+.record-details-mini span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.record-details-mini strong {
+  color: var(--text);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.record-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 46px 24px;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--neu-in-sm);
+  color: var(--text-muted);
+}
+
+.empty-state svg {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 12px;
+  opacity: 0.55;
+}
+
+.empty-state h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.empty-state p {
+  margin: 0 auto 16px;
+  max-width: 380px;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   PROFILE & SETTINGS
+   ========================================================================== */
+.profile-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-avatar-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--neu-out-sm);
+  flex-shrink: 0;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.setting-row:first-child {
+  padding-top: 0;
+}
+
+.setting-info h4 {
+  margin: 0 0 3px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.setting-info p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* Neumorphic Toggle Switch */
+.toggle-switch {
+  position: relative;
+  width: 62px;
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  background: var(--surface-inset);
+  box-shadow: var(--neu-in-sm);
+  padding: 4px;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease;
+}
+
+.toggle-switch::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  box-shadow: 2px 2px 5px var(--shadow-dark), -1px -1px 4px var(--shadow-light);
+  transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.25s ease;
+}
+
+.toggle-switch[aria-checked="true"] {
+  background: var(--accent);
+}
+
+.toggle-switch[aria-checked="true"]::after {
+  transform: translateX(30px);
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   MODAL: Verification Flow (Location + Camera Biometric Scan) & Record Detail
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(14, 21, 30, 0.58);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 26px;
+  position: relative;
+  animation: modalIn 0.2s ease-out;
+}
+
+.modal-dialog.modal-lg {
+  max-width: 680px;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  color: var(--danger);
+}
+
+/* Verification Stepper */
+.verify-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.verify-step-pill {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface-inset);
+  box-shadow: var(--neu-in-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.verify-step-pill.active {
+  color: var(--accent);
+  box-shadow: var(--neu-out-sm);
+  background: var(--surface);
+}
+
+.verify-step-pill.done {
+  color: var(--success);
+  background: var(--success-bg);
+  box-shadow: none;
+}
+
+.verify-step-pill.failed {
+  color: var(--danger);
+  background: var(--danger-bg);
+  box-shadow: none;
+}
+
+/* Camera Frame & Scan Animation */
+.camera-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #101720;
+  box-shadow: var(--neu-in);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-stage video,
+.camera-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-stage video {
+  transform: scaleX(-1);
+}
+
+.scan-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 18px;
+  background: rgba(16, 23, 32, 0.28);
+}
+
+.scan-frame {
+  position: absolute;
+  inset: 14%;
+  border: 2px solid rgba(46, 165, 136, 0.8);
+  border-radius: 16px;
+}
+
+.scan-line {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #3cc091, transparent);
+  box-shadow: 0 0 14px rgba(60, 192, 145, 0.9);
+  animation: scanMove 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes scanMove {
+  from { top: 15%; }
+  to   { top: 83%; }
+}
+
+.scan-badge {
+  background: rgba(16, 23, 32, 0.82);
+  color: #e7eef6;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.verify-box-center {
+  text-align: center;
+  padding: 24px 16px;
+  border-radius: 18px;
+  background: var(--surface-inset);
+  box-shadow: var(--neu-in-sm);
+}
+
+.verify-radar {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.verify-radar.scanning::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: pulseRing 1.3s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  from { transform: scale(0.85); opacity: 0.9; }
+  to   { transform: scale(1.38); opacity: 0; }
+}
+
+.verify-radar.declined {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.verify-radar.passed {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.coord-readout {
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: inline-block;
+}
+
+/* Detail Media Pair */
+.detail-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.detail-media-box {
+  border-radius: 14px;
+  background: var(--surface-inset);
+  box-shadow: var(--neu-in-sm);
+  padding: 10px;
+}
+
+.detail-media-box.sig-bg {
+  background: #ffffff;
+}
+
+.detail-media-box .media-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.detail-media-box img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 340px;
+}
+
+.toast {
+  background: var(--surface-raised);
+  color: var(--text);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  animation: toastIn 0.2s ease-out;
+}
+
+.toast.error { border-left-color: var(--danger); }
+.toast.success { border-left-color: var(--success); }
+.toast.warning { border-left-color: var(--warning); }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  padding: 18px 24px 28px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 980px) {
+  .four-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .module-layout {
+    grid-template-columns: 1fr;
+  }
+  .record-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 10px 14px;
+  }
+  .main-content {
+    padding: 20px 14px 44px;
+  }
+  .brand-school {
+    display: none;
+  }
+  .profile-pill-btn .profile-name-label {
+    display: none;
+  }
+  .profile-pill-btn {
+    padding: 4px;
+  }
+  .auth-card {
+    padding: 30px 20px 26px;
+  }
+  .auth-form-grid.two-col {
+    grid-template-columns: 1fr;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .four-tile-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .dash-tile {
+    min-height: 150px;
+    padding: 20px;
+  }
+  .detail-media-grid {
+    grid-template-columns: 1fr;
+  }
+  .welcome-banner {
+    padding: 20px;
+  }
+  .neu-panel {
+    padding: 18px;
+  }
+}
+
+@media print {
+  .topbar, .app-footer, .toast-container, .no-print {
+    display: none !important;
+  }
+  body, .app-shell {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- ====================================================================
+       AUTH VIEWS (Login & Register — soft neumorphic card matching reference)
+       ==================================================================== -->
+  <section id="auth-view" class="auth-screen" aria-label="Authentication">
+    <button id="auth-theme-btn" class="auth-theme-pill" type="button" title="Toggle Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
+      <svg id="auth-theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+
+    <div class="auth-brand-top">
+      <span class="absu-dot" aria-hidden="true"></span>
+      <span>Abia State University, Uturu &bull; Attendance Order</span>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div id="login-card" class="auth-card">
+      <div class="auth-avatar-ring" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </div>
+      <h1 class="auth-title">Login</h1>
+      <p class="auth-subtitle">Welcome back! Sign in with your school portal email</p>
+
+      <div id="login-alert" class="auth-alert hidden" role="alert"></div>
+
+      <form id="login-form" class="auth-form-grid" novalidate>
+        <div class="neu-field">
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <input id="login-email" type="email" autocomplete="email" placeholder="School portal email" required />
+          </div>
+        </div>
+
+        <div class="neu-field">
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Password" required />
+            <button type="button" class="pw-toggle" data-toggle-pw="login-password" aria-label="Show or hide password">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-row-meta">
+          <label class="auth-checkbox">
+            <input id="login-remember" type="checkbox" checked />
+            <span>Remember me</span>
+          </label>
+          <button type="button" id="forgot-pw-btn" class="link-btn">Forgot Password?</button>
+        </div>
+
+        <button id="login-submit-btn" type="submit" class="auth-submit-btn">Sign In</button>
+      </form>
+
+      <div class="auth-divider"><span>New to ABSU Attendance Order?</span></div>
+      <p class="auth-switch-text">
+        Don't have an account?
+        <button type="button" id="go-register-btn" class="link-btn">Register here</button>
+      </p>
+    </div>
+
+    <!-- REGISTER CARD (same soft neumorphic style) -->
+    <div id="register-card" class="auth-card auth-card-wide hidden">
+      <div class="auth-avatar-ring" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <line x1="20" y1="8" x2="20" y2="14"></line>
+          <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
+      </div>
+      <h1 class="auth-title">Register</h1>
+      <p class="auth-subtitle">Create your ABSU Attendance Order profile</p>
+
+      <div id="register-alert" class="auth-alert hidden" role="alert"></div>
+
+      <form id="register-form" class="auth-form-grid two-col" novalidate>
+        <div class="neu-field span-2">
+          <label for="reg-name">Full Name(s)</label>
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input id="reg-name" type="text" placeholder="Enter your full name (Surname Firstname Other)" required />
+          </div>
+        </div>
+
+        <div class="neu-field">
+          <label for="reg-email">School Portal Email</label>
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <input id="reg-email" type="email" autocomplete="email" placeholder="you@abiastateuniversity.edu.ng" required />
+          </div>
+        </div>
+
+        <div class="neu-field">
+          <label for="reg-session">Academic Session</label>
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <select id="reg-session" required></select>
+          </div>
+        </div>
+
+        <div class="neu-field">
+          <label for="reg-faculty">Faculty</label>
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V7l7-4 7 4v14"></path>
+              <path d="M9 9h1"></path><path d="M14 9h1"></path>
+              <path d="M9 13h1"></path><path d="M14 13h1"></path>
+            </svg>
+            <select id="reg-faculty" required></select>
+          </div>
+        </div>
+
+        <div class="neu-field">
+          <label for="reg-department">Department</label>
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <select id="reg-department" required></select>
+          </div>
+        </div>
+
+        <div class="neu-field">
+          <label for="reg-level">Level</label>
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <select id="reg-level" required></select>
+          </div>
+        </div>
+
+        <div class="neu-field">
+          <label for="reg-dob">Date of Birth</label>
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <input id="reg-dob" type="date" required />
+          </div>
+        </div>
+
+        <div class="neu-field span-2">
+          <label for="reg-course-count">How many courses are you offering this semester?</label>
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <select id="reg-course-count" required></select>
+          </div>
+        </div>
+
+        <div class="neu-field">
+          <label for="reg-password">Password</label>
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input id="reg-password" type="password" autocomplete="new-password" placeholder="Min. 6 characters" required />
+            <button type="button" class="pw-toggle" data-toggle-pw="reg-password" aria-label="Show or hide password">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="neu-field">
+          <label for="reg-confirm-password">Confirm Password</label>
+          <div class="neu-input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <input id="reg-confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter password" required />
+          </div>
+        </div>
+
+        <div class="span-2">
+          <button id="register-submit-btn" type="submit" class="auth-submit-btn">Create Account</button>
+        </div>
+      </form>
+
+      <div class="auth-divider"><span>Already registered?</span></div>
+      <p class="auth-switch-text">
+        Have an account already?
+        <button type="button" id="go-login-btn" class="link-btn">Sign in</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       AUTHENTICATED APP SHELL (Slightly darker slate neumorphic palette)
+       ==================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" class="brand-btn" data-nav="dashboard" aria-label="Go to Dashboard">
+          <span class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L3 6v6c0 5.5 3.8 10.2 9 11 5.2-.8 9-5.5 9-11V6l-9-4z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </span>
+          <span class="brand-text-wrap">
+            <span class="brand-name">Attendance Order</span>
+            <span class="brand-school">Abia State University, Uturu</span>
+          </span>
+        </button>
+
+        <nav class="topbar-actions" aria-label="Primary navigation">
+          <!-- Profile button -->
+          <button id="nav-profile-btn" type="button" class="profile-pill-btn" data-nav="profile" title="My Profile">
+            <span id="nav-profile-initials" class="profile-initials">AB</span>
+            <span id="nav-profile-name" class="profile-name-label">Profile</span>
+          </button>
+
+          <!-- Settings button -->
+          <button id="nav-settings-btn" type="button" class="icon-pill-btn" data-nav="settings" title="Settings" aria-label="Settings">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <!-- Dropdown Menu: Dashboard, History, About, Settings, Logout -->
+          <div class="dropdown-wrap">
+            <button id="menu-dropdown-btn" type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <span>Menu</span>
+            </button>
+            <div id="menu-dropdown" class="dropdown-menu hidden" role="menu">
+              <button type="button" class="dropdown-item" role="menuitem" data-nav="dashboard">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Dashboard</span>
+              </button>
+              <button type="button" class="dropdown-item" role="menuitem" data-nav="history">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>History</span>
+              </button>
+              <button type="button" class="dropdown-item" role="menuitem" data-nav="settings">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+                <span>Settings</span>
+              </button>
+              <button type="button" class="dropdown-item" role="menuitem" data-nav="about">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>About</span>
+              </button>
+              <div class="dropdown-sep"></div>
+              <button type="button" id="menu-logout-btn" class="dropdown-item danger" role="menuitem">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content"></main>
+
+    <footer class="app-footer">
+      Abia State University, Uturu &bull; Attendance Order &bull; All verified records are locked &amp; exportable as PDF
+    </footer>
+  </div>
+
+  <!-- ====================================================================
+       MODAL CONTAINER (Verification Flow, Record Details, Confirmations)
+       ==================================================================== -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+/**
+ * Abia State University, Uturu (ABSU) — Attendance Order
+ * Core institutional reference data & geofence configuration.
+ */
+window.ABSU_DATA = {
+  university: {
+    name: "Abia State University, Uturu",
+    shortName: "ABSU",
+    motto: "Excellence and Service",
+    locationLabel: "Uturu, Isuikwuato LGA, Abia State, Nigeria",
+    // Campus center between Faculty of Engineering (5.8195, 7.3960) and Main Gate (5.8260, 7.3975)
+    center: {
+      lat: 5.8225,
+      lng: 7.3965,
+    },
+    // Covers main campus faculties, lecture theatres, hostels, and gates
+    geofenceRadiusMeters: 1800,
+  },
+
+  sessions: [
+    "2024/2025",
+    "2025/2026",
+    "2026/2027",
+    "2027/2028",
+  ],
+
+  levels: [
+    "100 Level",
+    "200 Level",
+    "300 Level",
+    "400 Level",
+    "500 Level",
+    "600 Level",
+  ],
+
+  faculties: {
+    "Computing & Cybernetic Sciences": [
+      "Computer Science",
+      "Cyber Security",
+      "Software Engineering",
+      "Information Technology",
+      "Data Science",
+    ],
+    "Engineering": [
+      "Civil Engineering",
+      "Computer Engineering",
+      "Electrical & Electronics Engineering",
+      "Mechanical Engineering",
+      "Information & Communication Engineering",
+    ],
+    "Physical Sciences": [
+      "Mathematics",
+      "Industrial Physics",
+      "Industrial Chemistry",
+      "Statistics",
+      "Geology",
+    ],
+    "Biological Sciences": [
+      "Biochemistry",
+      "Microbiology",
+      "Animal & Environmental Biology",
+      "Plant Science & Biotechnology",
+    ],
+    "Law": [
+      "Public & International Law",
+      "Private & Property Law",
+      "Commercial & Industrial Law",
+      "Jurisprudence & Legal Theory",
+    ],
+    "Medicine & Health Sciences": [
+      "Medicine & Surgery",
+      "Anatomy",
+      "Physiology",
+      "Nursing Science",
+      "Medical Laboratory Science",
+      "Optometry",
+      "Public Health",
+    ],
+    "Economics & Management Sciences": [
+      "Accountancy",
+      "Banking & Finance",
+      "Business Administration",
+      "Economics",
+      "Management",
+      "Marketing",
+    ],
+    "Agriculture": [
+      "Agricultural Economics & Extension",
+      "Animal Science & Fisheries",
+      "Crop Production & Protection",
+      "Food Science & Technology",
+      "Soil Science",
+    ],
+    "Education": [
+      "Educational Management & Planning",
+      "Guidance & Counselling",
+      "Library & Information Science",
+      "Science Education",
+      "Curriculum & Teaching",
+      "Business Education",
+    ],
+    "Environmental Studies": [
+      "Architecture",
+      "Building Technology",
+      "Estate Management",
+      "Geography & Planning",
+      "Urban & Regional Planning",
+      "Fine & Applied Arts",
+    ],
+    "Humanities": [
+      "English Language & Literature",
+      "History & International Studies",
+      "Linguistics & Communication Studies",
+      "French",
+      "Igbo Studies",
+      "Philosophy",
+      "Religious Studies",
+    ],
+    "Social Sciences": [
+      "Mass Communication",
+      "Political Science",
+      "Government & Public Administration",
+      "Sociology",
+      "Psychology",
+    ],
+  },
+
+  // Common suggested courses so Course Reps can select quickly or type custom ones
+  suggestedCourses: [
+    { code: "CSC 201", title: "Computer Programming I", lecturer: "Dr. C. Okafor" },
+    { code: "CSC 203", title: "Discrete Structures", lecturer: "Prof. E. Nwosu" },
+    { code: "CSC 205", title: "Operating Systems Fundamentals", lecturer: "Dr. A. Uche" },
+    { code: "MTH 201", title: "Mathematical Methods I", lecturer: "Dr. K. Eze" },
+    { code: "GST 211", title: "Logic, Philosophy & Human Existence", lecturer: "Dr. O. Nnadi" },
+    { code: "ENG 201", title: "Engineering Mathematics I", lecturer: "Engr. P. Kalu" },
+    { code: "LAW 211", title: "Constitutional Law I", lecturer: "Barr. I. Oji" },
+    { code: "ACC 201", title: "Financial Accounting I", lecturer: "Dr. N. Ibe" },
+    { code: "MCB 201", title: "General Microbiology", lecturer: "Dr. B. Okoro" },
+    { code: "CHM 101", title: "General Chemistry I", lecturer: "Prof. G. Dike" },
+    { code: "PHY 101", title: "General Physics I", lecturer: "Dr. S. Agwu" },
+    { code: "STA 201", title: "Statistics for Physical Sciences", lecturer: "Mr. R. Ogbonna" },
+    { code: "ECO 201", title: "Principles of Microeconomics", lecturer: "Dr. F. Chidi" },
+    { code: "MAC 201", title: "Introduction to Mass Communication", lecturer: "Dr. M. Eke" },
+    { code: "SEN 301", title: "Software Architecture & Design", lecturer: "Dr. T. Obi" },
+    { code: "CYB 301", title: "Network Security & Cryptography", lecturer: "Dr. V. Ama" },
+  ],
+};
+
+</script>
+<script>
+/**
+ * Zero-dependency pure JavaScript PDF 1.4 generator for ABSU Attendance Order.
+ * Generates genuine downloadable .pdf files offline with embedded JPEG photo & signature.
+ */
+(function () {
+  function sanitizeText(str) {
+    if (str == null) return "";
+    return String(str)
+      .replace(/[^\x20-\x7E]/g, " ")
+      .replace(/\\/g, "\\\\")
+      .replace(/\(/g, "\\(")
+      .replace(/\)/g, "\\)");
+  }
+
+  function wrapLines(text, maxChars) {
+    const words = String(text || "").replace(/\s+/g, " ").trim().split(" ");
+    const lines = [];
+    let current = "";
+    for (const word of words) {
+      if (!current) {
+        current = word;
+      } else if ((current + " " + word).length <= maxChars) {
+        current += " " + word;
+      } else {
+        lines.push(current);
+        current = word;
+      }
+    }
+    if (current) lines.push(current);
+    return lines.length ? lines : [""];
+  }
+
+  function dataUrlToBytes(dataUrl) {
+    if (!dataUrl || typeof dataUrl !== "string") return null;
+    const match = dataUrl.match(/^data:image\/(jpeg|jpg);base64,(.+)$/i);
+    if (!match) return null;
+    const b64 = match[2];
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function getJpegDimensions(bytes) {
+    // Parse JPEG SOF0/SOF2 markers to retrieve real width & height
+    let i = 2;
+    while (i < bytes.length - 8) {
+      if (bytes[i] !== 0xff) {
+        i++;
+        continue;
+      }
+      const marker = bytes[i + 1];
+      if (marker === 0xc0 || marker === 0xc2) {
+        const height = (bytes[i + 5] << 8) | bytes[i + 6];
+        const width = (bytes[i + 7] << 8) | bytes[i + 8];
+        return { width, height };
+      }
+      if (marker === 0xd8 || marker === 0xd9) {
+        i += 2;
+      } else {
+        const segLen = (bytes[i + 2] << 8) | bytes[i + 3];
+        if (segLen < 2) break;
+        i += 2 + segLen;
+      }
+    }
+    return { width: 320, height: 240 };
+  }
+
+  async function normalizeToJpegDataUrl(dataUrl, maxWidth, bgColor) {
+    if (!dataUrl) return null;
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+        const w = Math.max(1, Math.round((img.width || maxWidth) * scale));
+        const h = Math.max(1, Math.round((img.height || maxWidth) * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = bgColor || "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", 0.86));
+      };
+      img.onerror = () => resolve(null);
+      img.src = dataUrl;
+    });
+  }
+
+  function stringToBytes(str) {
+    const arr = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) {
+      arr[i] = str.charCodeAt(i) & 0xff;
+    }
+    return arr;
+  }
+
+  function concatByteArrays(arrays) {
+    let total = 0;
+    for (const a of arrays) total += a.length;
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const a of arrays) {
+      out.set(a, offset);
+      offset += a.length;
+    }
+    return out;
+  }
+
+  window.ABSU_PDF = {
+    async downloadRecordPDF(record) {
+      const pageW = 595.28;
+      const pageH = 841.89;
+      const margin = 42;
+      const contentW = pageW - margin * 2;
+
+      const photoJpgUrl = await normalizeToJpegDataUrl(record.photoDataUrl, 480, "#eef2f6");
+      const sigJpgUrl = await normalizeToJpegDataUrl(record.signatureDataUrl, 480, "#ffffff");
+      const photoBytes = dataUrlToBytes(photoJpgUrl);
+      const sigBytes = dataUrlToBytes(sigJpgUrl);
+
+      const ops = [];
+      const pushText = (x, y, text, size, fontKey, r, g, b) => {
+        ops.push(`BT`);
+        ops.push(`/${fontKey} ${size} Tf`);
+        ops.push(`${r} ${g} ${b} rg`);
+        ops.push(`1 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)} Tm`);
+        ops.push(`(${sanitizeText(text)}) Tj`);
+        ops.push(`ET`);
+      };
+      const fillRect = (x, y, w, h, r, g, b) => {
+        ops.push(`${r} ${g} ${b} rg`);
+        ops.push(`${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
+      };
+      const strokeRect = (x, y, w, h, lw, r, g, b) => {
+        ops.push(`${lw} w`);
+        ops.push(`${r} ${g} ${b} RG`);
+        ops.push(`${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re S`);
+      };
+      const drawLine = (x1, y1, x2, y2, lw, r, g, b) => {
+        ops.push(`${lw} w`);
+        ops.push(`${r} ${g} ${b} RG`);
+        ops.push(`${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`);
+      };
+
+      // Background subtle border
+      strokeRect(20, 20, pageW - 40, pageH - 40, 1, 0.78, 0.83, 0.89);
+
+      // Header Banner (deep slate-navy matching ABSU Attendance Order theme)
+      fillRect(margin, pageH - 122, contentW, 80, 0.14, 0.22, 0.31);
+      // Thin accent bar at bottom of banner
+      fillRect(margin, pageH - 126, contentW, 4, 0.21, 0.52, 0.44);
+
+      pushText(margin + 20, pageH - 70, "ABIA STATE UNIVERSITY, UTURU", 16, "F2", 1, 1, 1);
+      pushText(margin + 20, pageH - 89, "ATTENDANCE ORDER  |  OFFICIAL VERIFIED RECORD", 9.5, "F1", 0.84, 0.89, 0.94);
+
+      const typeLabel =
+        record.type === "lecturer"
+          ? "LECTURER VERIFICATION"
+          : record.type === "student"
+          ? "STUDENT ATTENDANCE"
+          : `${(record.repRole || "COURSE REP").toUpperCase()} ORDER`;
+      pushText(margin + 20, pageH - 108, typeLabel, 9, "F2", 0.65, 0.92, 0.82);
+
+      // Locked badge top-right inside banner
+      fillRect(pageW - margin - 134, pageH - 104, 118, 30, 0.21, 0.52, 0.44);
+      pushText(pageW - margin - 121, pageH - 86, "VERIFIED & LOCKED", 8, "F2", 1, 1, 1);
+      pushText(pageW - margin - 121, pageH - 97, "IMMUTABLE RECORD", 6.5, "F1", 0.88, 0.97, 0.93);
+
+      let y = pageH - 152;
+
+      // Record ID Strip
+      fillRect(margin, y - 16, contentW, 24, 0.94, 0.96, 0.98);
+      strokeRect(margin, y - 16, contentW, 24, 0.6, 0.82, 0.86, 0.91);
+      pushText(margin + 12, y - 7, `Record ID: ${record.id}`, 8.5, "F2", 0.14, 0.22, 0.31);
+      pushText(margin + 250, y - 7, `Session: ${record.session || "N/A"}`, 8.5, "F1", 0.28, 0.34, 0.42);
+      pushText(pageW - margin - 130, y - 7, `Date: ${record.date || ""}`, 8.5, "F2", 0.14, 0.22, 0.31);
+
+      y -= 42;
+
+      const drawSectionTitle = (title) => {
+        pushText(margin, y, title.toUpperCase(), 9.5, "F2", 0.14, 0.22, 0.31);
+        drawLine(margin, y - 5, margin + contentW, y - 5, 0.8, 0.21, 0.52, 0.44);
+        y -= 20;
+      };
+
+      const drawFieldRow = (label, value, xOffset, maxW) => {
+        const x = margin + xOffset;
+        pushText(x, y, label, 8, "F2", 0.42, 0.48, 0.56);
+        const lines = wrapLines(value || "—", Math.max(18, Math.floor(maxW / 4.9)));
+        let ly = y - 12;
+        lines.slice(0, 2).forEach((ln) => {
+          pushText(x, ly, ln, 9.5, "F1", 0.12, 0.16, 0.22);
+          ly -= 12;
+        });
+      };
+
+      drawSectionTitle("Identity & Academic Details");
+      drawFieldRow("Full Name", record.userName, 0, 240);
+      drawFieldRow("Portal Email", record.userEmail, 260, 240);
+      y -= 34;
+      drawFieldRow("Faculty", record.faculty, 0, 240);
+      drawFieldRow("Department", record.department, 260, 240);
+      y -= 34;
+      drawFieldRow("Level", record.level, 0, 150);
+      if (record.type === "courserep") {
+        drawFieldRow("Role", record.repRole || "Course Rep", 170, 160);
+        drawFieldRow("Courses Logged", `${(record.courses || []).length} courses`, 340, 160);
+      } else {
+        drawFieldRow("Course Code", record.courseCode, 170, 120);
+        drawFieldRow("Course Title", record.courseTitle, 300, 210);
+      }
+      y -= 36;
+
+      if (record.type === "lecturer" && record.topic) {
+        drawFieldRow("Topic / Lecture Note", record.topic, 0, contentW);
+        y -= 34;
+      }
+
+      // Course Rep checklist table
+      if (record.type === "courserep" && Array.isArray(record.courses)) {
+        drawSectionTitle("Daily Course Attendance Checklist");
+        // Table header
+        fillRect(margin, y - 4, contentW, 20, 0.90, 0.93, 0.96);
+        pushText(margin + 8, y + 3, "Code", 8.5, "F2", 0.14, 0.22, 0.31);
+        pushText(margin + 78, y + 3, "Course Title", 8.5, "F2", 0.14, 0.22, 0.31);
+        pushText(margin + 278, y + 3, "Lecturer", 8.5, "F2", 0.14, 0.22, 0.31);
+        pushText(margin + 422, y + 3, "Status", 8.5, "F2", 0.14, 0.22, 0.31);
+        y -= 20;
+
+        const maxRows = Math.min(record.courses.length, 10);
+        for (let i = 0; i < maxRows; i++) {
+          const c = record.courses[i];
+          if (i % 2 === 1) {
+            fillRect(margin, y - 4, contentW, 19, 0.97, 0.98, 0.99);
+          }
+          strokeRect(margin, y - 4, contentW, 19, 0.4, 0.85, 0.88, 0.92);
+          pushText(margin + 8, y + 2, String(c.code || "").slice(0, 11), 8.2, "F2", 0.15, 0.2, 0.26);
+          pushText(margin + 78, y + 2, String(c.title || "").slice(0, 36), 8.2, "F1", 0.15, 0.2, 0.26);
+          pushText(margin + 278, y + 2, String(c.lecturer || "—").slice(0, 24), 8.2, "F1", 0.25, 0.3, 0.38);
+          if (c.attended) {
+            pushText(margin + 422, y + 2, "ATTENDED", 8, "F2", 0.10, 0.45, 0.34);
+          } else {
+            pushText(margin + 422, y + 2, "NOT HELD", 8, "F2", 0.72, 0.22, 0.22);
+          }
+          y -= 19;
+        }
+        if (record.courses.length > maxRows) {
+          pushText(margin + 8, y + 2, `+ ${record.courses.length - maxRows} additional course(s)`, 7.8, "F1", 0.45, 0.5, 0.58);
+          y -= 16;
+        }
+        y -= 12;
+      }
+
+      // Geolocation Verification Section
+      drawSectionTitle("Location & Biometric Verification");
+      const loc = record.location || {};
+      const coords =
+        typeof loc.lat === "number" && typeof loc.lng === "number"
+          ? `${loc.lat.toFixed(6)}, ${loc.lng.toFixed(6)}`
+          : "N/A";
+      const distText =
+        typeof loc.distanceMeters === "number"
+          ? `${Math.round(loc.distanceMeters)} m from ABSU campus center (within ${window.ABSU_DATA.university.geofenceRadiusMeters} m radius)`
+          : "Verified inside ABSU Uturu";
+      drawFieldRow("Campus Geofence", "Abia State University, Uturu (PASSED)", 0, 250);
+      drawFieldRow("Verified Coordinates", coords, 265, 240);
+      y -= 34;
+      drawFieldRow("Distance & Accuracy", distText, 0, 300);
+      drawFieldRow("Verification Timestamp", record.verifiedAtFormatted || record.verifiedAt, 310, 200);
+      y -= 34;
+      drawFieldRow("Verification Sequence", record.verificationSequence || "GPS + Camera Scan", 0, 250);
+      drawFieldRow("Integrity Hash", (record.hash || "LOCKED").slice(0, 32), 265, 240);
+      y -= 38;
+
+      // Photo + Signature boxes side by side
+      const boxH = 148;
+      const boxW = (contentW - 22) / 2;
+      const imgBoxY = Math.max(104, y - boxH);
+
+      // Left box: Captured Photo
+      fillRect(margin, imgBoxY, boxW, boxH, 0.96, 0.97, 0.99);
+      strokeRect(margin, imgBoxY, boxW, boxH, 0.7, 0.78, 0.83, 0.89);
+      pushText(margin + 10, imgBoxY + boxH - 15, "VERIFIED PHOTO CAPTURE", 7.8, "F2", 0.35, 0.42, 0.50);
+
+      // Right box: Digital Signature
+      const sigBoxX = margin + boxW + 22;
+      fillRect(sigBoxX, imgBoxY, boxW, boxH, 1, 1, 1);
+      strokeRect(sigBoxX, imgBoxY, boxW, boxH, 0.7, 0.78, 0.83, 0.89);
+      pushText(sigBoxX + 10, imgBoxY + boxH - 15, "DIGITAL SIGNATURE", 7.8, "F2", 0.35, 0.42, 0.50);
+
+      // Place images respecting aspect ratio
+      if (photoBytes) {
+        const pd = getJpegDimensions(photoBytes);
+        const maxIW = boxW - 20;
+        const maxIH = boxH - 32;
+        const scale = Math.min(maxIW / pd.width, maxIH / pd.height);
+        const drawW = pd.width * scale;
+        const drawH = pd.height * scale;
+        const ix = margin + (boxW - drawW) / 2;
+        const iy = imgBoxY + 10 + (maxIH - drawH) / 2;
+        ops.push(`q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${ix.toFixed(2)} ${iy.toFixed(2)} cm /ImPhoto Do Q`);
+      } else {
+        pushText(margin + 46, imgBoxY + 64, "[Photo verified at submission]", 8.5, "F1", 0.55, 0.6, 0.66);
+      }
+
+      if (sigBytes) {
+        const sd = getJpegDimensions(sigBytes);
+        const maxSW = boxW - 24;
+        const maxSH = boxH - 36;
+        const scale = Math.min(maxSW / sd.width, maxSH / sd.height);
+        const drawW = sd.width * scale;
+        const drawH = sd.height * scale;
+        const sx = sigBoxX + (boxW - drawW) / 2;
+        const sy = imgBoxY + 12 + (maxSH - drawH) / 2;
+        ops.push(`q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${sx.toFixed(2)} ${sy.toFixed(2)} cm /ImSig Do Q`);
+      } else {
+        pushText(sigBoxX + 58, imgBoxY + 64, "[No signature image]", 8.5, "F1", 0.55, 0.6, 0.66);
+      }
+
+      // Footer
+      drawLine(margin, 66, margin + contentW, 66, 0.6, 0.78, 0.83, 0.89);
+      pushText(
+        margin,
+        52,
+        "This document is a locked, immutable record generated by ABSU Attendance Order (Abia State University, Uturu).",
+        7.4,
+        "F1",
+        0.42,
+        0.48,
+        0.56
+      );
+      pushText(
+        margin,
+        39,
+        `Downloaded: ${new Date().toLocaleString()}   |   No alterations permitted after verification.`,
+        7.2,
+        "F1",
+        0.48,
+        0.54,
+        0.62
+      );
+
+      // Assemble PDF 1.4 binary objects
+      const contentStream = ops.join("\n");
+      const contentBytes = stringToBytes(contentStream);
+
+      const objects = [];
+      const addObj = (bodyBytes) => {
+        objects.push(bodyBytes);
+        return objects.length; // 1-indexed object number
+      };
+
+      const catalogId = addObj(stringToBytes("<< /Type /Catalog /Pages 2 0 R >>"));
+      const pagesId = addObj(stringToBytes("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
+
+      // Reserve slots for page, fonts, content, optional images
+      const pageObjIdx = objects.length;
+      objects.push(null); // 3 0 R
+      const f1Id = addObj(stringToBytes("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"));
+      const f2Id = addObj(stringToBytes("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"));
+
+      let photoId = null;
+      let sigId = null;
+      if (photoBytes) {
+        const pd = getJpegDimensions(photoBytes);
+        const header = stringToBytes(
+          `<< /Type /XObject /Subtype /Image /Width ${pd.width} /Height ${pd.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${photoBytes.length} >>\nstream\n`
+        );
+        const footer = stringToBytes("\nendstream");
+        photoId = addObj(concatByteArrays([header, photoBytes, footer]));
+      }
+      if (sigBytes) {
+        const sd = getJpegDimensions(sigBytes);
+        const header = stringToBytes(
+          `<< /Type /XObject /Subtype /Image /Width ${sd.width} /Height ${sd.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${sigBytes.length} >>\nstream\n`
+        );
+        const footer = stringToBytes("\nendstream");
+        sigId = addObj(concatByteArrays([header, sigBytes, footer]));
+      }
+
+      const contentHeader = stringToBytes(`<< /Length ${contentBytes.length} >>\nstream\n`);
+      const contentFooter = stringToBytes("\nendstream");
+      const contentId = addObj(concatByteArrays([contentHeader, contentBytes, contentFooter]));
+
+      const xobjEntries = [];
+      if (photoId) xobjEntries.push(`/ImPhoto ${photoId} 0 R`);
+      if (sigId) xobjEntries.push(`/ImSig ${sigId} 0 R`);
+      const xobjDict = xobjEntries.length ? `/XObject << ${xobjEntries.join(" ")} >>` : "";
+
+      objects[pageObjIdx] = stringToBytes(
+        `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /Font << /F1 ${f1Id} 0 R /F2 ${f2Id} 0 R >> ${xobjDict} >> /Contents ${contentId} 0 R >>`
+      );
+
+      // Build final PDF bytes with xref table
+      const chunks = [stringToBytes("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n")];
+      let offset = chunks[0].length;
+      const offsets = [0];
+
+      for (let i = 0; i < objects.length; i++) {
+        offsets.push(offset);
+        const objStart = stringToBytes(`${i + 1} 0 obj\n`);
+        const objEnd = stringToBytes("\nendobj\n");
+        chunks.push(objStart, objects[i], objEnd);
+        offset += objStart.length + objects[i].length + objEnd.length;
+      }
+
+      const xrefOffset = offset;
+      let xref = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objects.length; i++) {
+        xref += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+      }
+      xref += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+      chunks.push(stringToBytes(xref));
+
+      const pdfBytes = concatByteArrays(chunks);
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+
+      const safeCourse = String(record.courseCode || record.repRole || "record")
+        .replace(/[^a-zA-Z0-9_-]+/g, "_")
+        .slice(0, 24);
+      const filename = `ABSU_Attendance_${record.type}_${safeCourse}_${record.date || "log"}.pdf`;
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      return filename;
+    },
+  };
+})();
+
+</script>
+<script>
+/**
+ * Abia State University, Uturu (ABSU) — Attendance Order
+ * Main client-side application controller.
+ */
+(function () {
+  "use strict";
+
+  const DATA = window.ABSU_DATA;
+  const STORAGE_KEYS = {
+    USERS: "absu_ao_users_v1",
+    CURRENT: "absu_ao_current_user_v1",
+    RECORDS: "absu_ao_records_v1",
+    DRAFTS: "absu_ao_rep_drafts_v1",
+    THEME: "absu_ao_theme_v1",
+    REMEMBER: "absu_ao_remember_email_v1",
+  };
+
+  const MAX_PROFILE_EDITS_PER_SESSION = 2;
+
+  const state = {
+    currentUser: null,
+    view: "dashboard",
+    historyFilter: "all",
+    historySearch: "",
+    activeStream: null,
+    repRole: "Course Rep",
+    repDraftCourses: [],
+    selectedDraftId: null,
+  };
+
+  /* ----------------------------------------------------------------------
+   * Utilities: DOM, Storage, Hashing, Geofencing
+   * ---------------------------------------------------------------------- */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, val) {
+    localStorage.setItem(key, JSON.stringify(val));
+  }
+
+  function todayISO() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function nowTimeLabel() {
+    return new Date().toLocaleString([], {
+      year: "numeric",
+      month: "short",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
+  function getInitials(name) {
+    const parts = String(name || "AB").trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function firstName(name) {
+    return String(name || "User").trim().split(/\s+/)[0];
+  }
+
+  // SHA-256 via Web Crypto with pure-JS deterministic fallback for file:// origins
+  async function sha256Hex(message) {
+    const input = String(message || "");
+    if (window.crypto && window.crypto.subtle) {
+      const buf = new TextEncoder().encode(input);
+      const digest = await window.crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+    // Lightweight non-crypto fallback only when Web Crypto is unavailable
+    let h1 = 0xdeadbeef ^ input.length;
+    let h2 = 0x41c6ce57 ^ input.length;
+    for (let i = 0; i < input.length; i++) {
+      const ch = input.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (
+      (h2 >>> 0).toString(16).padStart(8, "0") +
+      (h1 >>> 0).toString(16).padStart(8, "0") +
+      ((h1 ^ h2) >>> 0).toString(16).padStart(8, "0") +
+      (Math.imul(h1, 31) >>> 0).toString(16).padStart(8, "0")
+    );
+  }
+
+  function haversineMeters(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(lat1)) *
+        Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  }
+
+  function formatDistance(meters) {
+    if (meters < 1000) return `${Math.round(meters)} m`;
+    return `${(meters / 1000).toFixed(2)} km`;
+  }
+
+  function toast(message, type = "info") {
+    const box = $("#toast-container");
+    const el = document.createElement("div");
+    el.className = `toast ${type}`;
+    el.textContent = message;
+    box.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(8px)";
+      el.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+      setTimeout(() => el.remove(), 260);
+    }, 3600);
+  }
+
+  function generateRecordId(prefix) {
+    const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    const stamp = Date.now().toString(36).slice(-4).toUpperCase();
+    return `ABSU-${prefix}-${stamp}${rand}`;
+  }
+
+  /* ----------------------------------------------------------------------
+   * Users, Records & Drafts Storage
+   * ---------------------------------------------------------------------- */
+  function getUsers() {
+    return loadJSON(STORAGE_KEYS.USERS, []);
+  }
+
+  function saveUsers(users) {
+    saveJSON(STORAGE_KEYS.USERS, users);
+  }
+
+  function getRecords() {
+    return loadJSON(STORAGE_KEYS.RECORDS, []);
+  }
+
+  function addImmutableRecord(record) {
+    const all = getRecords();
+    all.unshift(Object.assign({}, record, { locked: true }));
+    saveJSON(STORAGE_KEYS.RECORDS, all);
+  }
+
+  function getUserRecords() {
+    if (!state.currentUser) return [];
+    const email = state.currentUser.email.toLowerCase();
+    return getRecords().filter((r) => (r.userEmail || "").toLowerCase() === email);
+  }
+
+  function getDrafts() {
+    return loadJSON(STORAGE_KEYS.DRAFTS, []);
+  }
+
+  function saveDrafts(drafts) {
+    saveJSON(STORAGE_KEYS.DRAFTS, drafts);
+  }
+
+  function getUserDrafts() {
+    if (!state.currentUser) return [];
+    const email = state.currentUser.email.toLowerCase();
+    return getDrafts().filter((d) => (d.userEmail || "").toLowerCase() === email);
+  }
+
+  function getEditsUsedForSession(user) {
+    if (!user) return 0;
+    const map = user.sessionEditCounts || {};
+    return Number(map[user.session] || 0);
+  }
+
+  /* ----------------------------------------------------------------------
+   * Theme Management (Light / Dark Mode)
+   * ---------------------------------------------------------------------- */
+  function applyTheme(theme) {
+    const clean = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    localStorage.setItem(STORAGE_KEYS.THEME, clean);
+    const icon = $("#auth-theme-icon");
+    if (icon) {
+      icon.innerHTML =
+        clean === "dark"
+          ? `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`
+          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+    }
+    const toggle = $("#settings-theme-toggle");
+    if (toggle) {
+      toggle.setAttribute("aria-checked", clean === "dark" ? "true" : "false");
+    }
+    const label = $("#settings-theme-label");
+    if (label) {
+      label.textContent = clean === "dark" ? "Dark Mode active" : "Light Mode active";
+    }
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    const next = cur === "dark" ? "light" : "dark";
+    applyTheme(next);
+    toast(next === "dark" ? "Dark mode enabled" : "Light mode enabled", "info");
+  }
+
+  /* ----------------------------------------------------------------------
+   * Faculty / Department Dynamic Selects
+   * ---------------------------------------------------------------------- */
+  function populateFacultySelect(selectEl, selectedFaculty) {
+    const names = Object.keys(DATA.faculties);
+    selectEl.innerHTML =
+      `<option value="">Select faculty...</option>` +
+      names
+        .map(
+          (f) =>
+            `<option value="${esc(f)}" ${f === selectedFaculty ? "selected" : ""}>${esc(f)}</option>`
+        )
+        .join("");
+  }
+
+  function populateDeptSelect(selectEl, faculty, selectedDept) {
+    const depts = DATA.faculties[faculty] || [];
+    if (!depts.length) {
+      selectEl.innerHTML = `<option value="">Select faculty first...</option>`;
+      return;
+    }
+    selectEl.innerHTML =
+      `<option value="">Select department...</option>` +
+      depts
+        .map(
+          (d) =>
+            `<option value="${esc(d)}" ${d === selectedDept ? "selected" : ""}>${esc(d)}</option>`
+        )
+        .join("");
+  }
+
+  function populateSimpleSelect(selectEl, items, placeholder, selected) {
+    selectEl.innerHTML =
+      (placeholder ? `<option value="">${esc(placeholder)}</option>` : "") +
+      items
+        .map((it) => {
+          const val = typeof it === "object" ? it.value : it;
+          const lbl = typeof it === "object" ? it.label : it;
+          return `<option value="${esc(val)}" ${String(val) === String(selected) ? "selected" : ""}>${esc(lbl)}</option>`;
+        })
+        .join("");
+  }
+
+  /* ----------------------------------------------------------------------
+   * Modal Helpers & Camera Cleanup
+   * ---------------------------------------------------------------------- */
+  function stopCameraStream() {
+    if (state.activeStream) {
+      state.activeStream.getTracks().forEach((t) => t.stop());
+      state.activeStream = null;
+    }
+  }
+
+  function openModal(html, { wide = false, dismissible = true } = {}) {
+    stopCameraStream();
+    const root = $("#modal-root");
+    root.innerHTML = `<div class="modal-dialog ${wide ? "modal-lg" : ""}">${html}</div>`;
+    root.classList.remove("hidden");
+    if (dismissible) {
+      root.onclick = (e) => {
+        if (e.target === root) closeModal();
+      };
+    } else {
+      root.onclick = null;
+    }
+    $$("[data-close-modal]", root).forEach((btn) =>
+      btn.addEventListener("click", closeModal)
+    );
+  }
+
+  function closeModal() {
+    stopCameraStream();
+    const root = $("#modal-root");
+    root.classList.add("hidden");
+    root.innerHTML = "";
+    root.onclick = null;
+  }
+
+  /* ----------------------------------------------------------------------
+   * Auth Views (Login & Register)
+   * ---------------------------------------------------------------------- */
+  function initAuthFormOptions() {
+    populateSimpleSelect($("#reg-session"), DATA.sessions, "Select session...", "2026/2027");
+    populateFacultySelect($("#reg-faculty"), "");
+    populateDeptSelect($("#reg-department"), "", "");
+    populateSimpleSelect($("#reg-level"), DATA.levels, "Select level...", "");
+    const counts = Array.from({ length: 15 }, (_, i) => ({
+      value: String(i + 1),
+      label: `${i + 1} ${i === 0 ? "Course" : "Courses"}`,
+    }));
+    populateSimpleSelect($("#reg-course-count"), counts, "Select number of courses...", "");
+
+    $("#reg-faculty").addEventListener("change", (e) => {
+      populateDeptSelect($("#reg-department"), e.target.value, "");
+    });
+
+    const remembered = localStorage.getItem(STORAGE_KEYS.REMEMBER);
+    if (remembered) {
+      $("#login-email").value = remembered;
+      $("#login-remember").checked = true;
+    }
+  }
+
+  function showAuthAlert(id, msg, type = "error") {
+    const el = $(id);
+    if (!msg) {
+      el.classList.add("hidden");
+      el.textContent = "";
+      return;
+    }
+    el.className = `auth-alert ${type}`;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+  }
+
+  function showLoginView() {
+    $("#register-card").classList.add("hidden");
+    $("#login-card").classList.remove("hidden");
+    showAuthAlert("#login-alert", "");
+  }
+
+  function showRegisterView() {
+    $("#login-card").classList.add("hidden");
+    $("#register-card").classList.remove("hidden");
+    showAuthAlert("#register-alert", "");
+  }
+
+  async function handleLoginSubmit(e) {
+    e.preventDefault();
+    showAuthAlert("#login-alert", "");
+    const email = $("#login-email").value.trim().toLowerCase();
+    const password = $("#login-password").value;
+
+    if (!email || !password) {
+      showAuthAlert("#login-alert", "Please enter both your school portal email and password.");
+      return;
+    }
+
+    const users = getUsers();
+    const user = users.find((u) => u.email.toLowerCase() === email);
+    if (!user) {
+      showAuthAlert("#login-alert", "No account found with that email. Please register first.");
+      return;
+    }
+
+    const hash = await sha256Hex(password + "::" + email);
+    if (hash !== user.passwordHash) {
+      showAuthAlert("#login-alert", "Incorrect password. Please try again.");
+      return;
+    }
+
+    if ($("#login-remember").checked) {
+      localStorage.setItem(STORAGE_KEYS.REMEMBER, email);
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.REMEMBER);
+    }
+
+    state.currentUser = user;
+    saveJSON(STORAGE_KEYS.CURRENT, user.email);
+    enterApp();
+    toast(`Welcome back, ${firstName(user.name)}!`, "success");
+  }
+
+  async function handleRegisterSubmit(e) {
+    e.preventDefault();
+    showAuthAlert("#register-alert", "");
+
+    const name = $("#reg-name").value.trim();
+    const email = $("#reg-email").value.trim().toLowerCase();
+    const session = $("#reg-session").value;
+    const faculty = $("#reg-faculty").value;
+    const department = $("#reg-department").value;
+    const level = $("#reg-level").value;
+    const dob = $("#reg-dob").value;
+    const courseCount = $("#reg-course-count").value;
+    const password = $("#reg-password").value;
+    const confirmPassword = $("#reg-confirm-password").value;
+
+    if (!name || !email || !session || !faculty || !department || !level || !dob || !courseCount) {
+      showAuthAlert("#register-alert", "Please complete all required registration fields.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showAuthAlert("#register-alert", "Please enter a valid school portal email address.");
+      return;
+    }
+    if (password.length < 6) {
+      showAuthAlert("#register-alert", "Password must be at least 6 characters long.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      showAuthAlert("#register-alert", "Password and Confirm Password do not match.");
+      return;
+    }
+
+    const users = getUsers();
+    if (users.some((u) => u.email.toLowerCase() === email)) {
+      showAuthAlert("#register-alert", "An account with this school portal email already exists. Please sign in.");
+      return;
+    }
+
+    const passwordHash = await sha256Hex(password + "::" + email);
+    const newUser = {
+      name,
+      email,
+      session,
+      faculty,
+      department,
+      level,
+      dob,
+      courseCount: Number(courseCount),
+      passwordHash,
+      sessionEditCounts: {},
+      createdAt: new Date().toISOString(),
+    };
+
+    users.push(newUser);
+    saveUsers(users);
+    state.currentUser = newUser;
+    saveJSON(STORAGE_KEYS.CURRENT, newUser.email);
+    $("#register-form").reset();
+    enterApp();
+    toast("Account created successfully! Welcome to ABSU Attendance Order.", "success");
+  }
+
+  function handleLogout() {
+    closeDropdown();
+    stopCameraStream();
+    state.currentUser = null;
+    localStorage.removeItem(STORAGE_KEYS.CURRENT);
+    $("#app-shell").classList.add("hidden");
+    $("#auth-view").classList.remove("hidden");
+    showLoginView();
+    $("#login-password").value = "";
+    toast("You have been logged out.", "info");
+  }
+
+  function enterApp() {
+    $("#auth-view").classList.add("hidden");
+    $("#app-shell").classList.remove("hidden");
+    updateHeaderUser();
+    navigate("dashboard");
+  }
+
+  function updateHeaderUser() {
+    const u = state.currentUser;
+    if (!u) return;
+    $("#nav-profile-initials").textContent = getInitials(u.name);
+    $("#nav-profile-name").textContent = firstName(u.name);
+  }
+
+  /* ----------------------------------------------------------------------
+   * Navigation & Dropdown Menu
+   * ---------------------------------------------------------------------- */
+  function closeDropdown() {
+    const dd = $("#menu-dropdown");
+    const btn = $("#menu-dropdown-btn");
+    if (dd) dd.classList.add("hidden");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function navigate(view) {
+    closeDropdown();
+    stopCameraStream();
+    state.view = view;
+    const main = $("#main-content");
+    switch (view) {
+      case "dashboard":
+        renderDashboard(main);
+        break;
+      case "lecturer":
+        renderLecturerView(main);
+        break;
+      case "student":
+        renderStudentView(main);
+        break;
+      case "courserep":
+        renderCourseRepView(main);
+        break;
+      case "history":
+        renderHistoryView(main);
+        break;
+      case "profile":
+        renderProfileView(main);
+        break;
+      case "settings":
+        renderSettingsView(main);
+        break;
+      case "about":
+        renderAboutView(main);
+        break;
+      default:
+        renderDashboard(main);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ----------------------------------------------------------------------
+   * Signature Pad Widget
+   * ---------------------------------------------------------------------- */
+  function attachSignaturePad(canvasId, clearBtnId) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return { isEmpty: () => true, toDataURL: () => "" };
+
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.max(260, Math.round(rect.width || 420));
+    const height = Math.max(140, Math.round(rect.height || 150));
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = "#162436";
+
+    let drawing = false;
+    let hasInk = false;
+
+    const getPos = (evt) => {
+      const r = canvas.getBoundingClientRect();
+      return {
+        x: ((evt.clientX - r.left) / r.width) * width,
+        y: ((evt.clientY - r.top) / r.height) * height,
+      };
+    };
+
+    canvas.addEventListener("pointerdown", (e) => {
+      drawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x + 0.1, p.y + 0.1);
+      ctx.stroke();
+      hasInk = true;
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      hasInk = true;
+    });
+
+    const stop = () => {
+      drawing = false;
+    };
+    canvas.addEventListener("pointerup", stop);
+    canvas.addEventListener("pointercancel", stop);
+    canvas.addEventListener("pointerleave", stop);
+
+    const clearBtn = document.getElementById(clearBtnId);
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        hasInk = false;
+      });
+    }
+
+    return {
+      isEmpty: () => !hasInk,
+      toDataURL: () => canvas.toDataURL("image/jpeg", 0.9),
+      clear: () => {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        hasInk = false;
+      },
+    };
+  }
+
+  /* ----------------------------------------------------------------------
+   * Verification Engine (Strict ABSU Uturu Geofence + Camera Scan)
+   * Supports BOTH orders:
+   *   - Lecturer / Course Rep: ["location", "camera"]
+   *   - Student Attendance:    ["camera", "location"]
+   * ---------------------------------------------------------------------- */
+  function startVerificationWorkflow({ title, sequence, onVerified }) {
+    const result = {
+      location: null,
+      photoDataUrl: null,
+    };
+    let stepIdx = 0;
+
+    const stepperHtml = (activeStatus = "active") => {
+      return `
+        <div class="verify-stepper">
+          ${sequence
+            .map((step, idx) => {
+              let cls = "";
+              if (idx < stepIdx) cls = "done";
+              else if (idx === stepIdx) cls = activeStatus;
+              const label =
+                step === "location"
+                  ? `${idx + 1}. ABSU Location`
+                  : `${idx + 1}. Camera & Scan`;
+              return `<div class="verify-step-pill ${cls}">${label}</div>`;
+            })
+            .join("")}
+        </div>
+      `;
+    };
+
+    const runStep = () => {
+      if (stepIdx >= sequence.length) {
+        finishSuccess();
+        return;
+      }
+      const current = sequence[stepIdx];
+      if (current === "location") {
+        renderLocationStep();
+      } else {
+        renderCameraStep();
+      }
+    };
+
+    const renderLocationStep = () => {
+      openModal(
+        `
+        <div class="modal-header">
+          <h3 class="modal-title">${esc(title)}</h3>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+        </div>
+        ${stepperHtml("active")}
+        <div id="verify-loc-body" class="verify-box-center">
+          <div class="verify-radar scanning">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <h4 style="margin:0 0 6px;font-size:16px;">Scanning Your Location...</h4>
+          <p style="margin:0;color:var(--text-secondary);font-size:13px;">
+            Please allow location access. Your GPS position must be inside <strong>Abia State University, Uturu</strong>.
+          </p>
+        </div>
+      `,
+        { dismissible: false }
+      );
+
+      if (!navigator.geolocation) {
+        showLocationFailure(
+          "Geolocation Not Supported",
+          "Your browser or device does not support GPS location verification. Attendance cannot be verified."
+        );
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const accuracy = pos.coords.accuracy;
+          const dist = haversineMeters(
+            lat,
+            lng,
+            DATA.university.center.lat,
+            DATA.university.center.lng
+          );
+          const radius = DATA.university.geofenceRadiusMeters;
+
+          if (dist <= radius) {
+            result.location = { lat, lng, accuracy, distanceMeters: dist };
+            const body = $("#verify-loc-body");
+            if (body) {
+              body.innerHTML = `
+                <div class="verify-radar passed">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <h4 style="margin:0 0 6px;font-size:16px;color:var(--success);">Campus Location Verified</h4>
+                <p style="margin:0;color:var(--text-secondary);font-size:13px;">
+                  You are inside <strong>Abia State University, Uturu</strong> (${formatDistance(dist)} from campus center).
+                </p>
+                <div class="coord-readout">${lat.toFixed(5)}, ${lng.toFixed(5)} &bull; &plusmn;${Math.round(accuracy)}m</div>
+              `;
+            }
+            setTimeout(() => {
+              stepIdx++;
+              runStep();
+            }, 900);
+          } else {
+            showLocationFailure(
+              "Verification Declined — Outside ABSU Uturu",
+              `Your detected location is <strong>${formatDistance(dist)}</strong> away from Abia State University, Uturu (allowed campus radius: ${formatDistance(radius)}). Attendance can only be verified inside campus.`,
+              `${lat.toFixed(5)}, ${lng.toFixed(5)} (&plusmn;${Math.round(accuracy)}m)`
+            );
+          }
+        },
+        (err) => {
+          let msg = "Location permission was denied. Please turn on location services and allow access to verify attendance.";
+          if (err.code === err.POSITION_UNAVAILABLE) {
+            msg = "Unable to determine your GPS position. Move to an open area or enable high-accuracy location.";
+          } else if (err.code === err.TIMEOUT) {
+            msg = "Location scan timed out. Please ensure GPS is turned on and try again.";
+          }
+          showLocationFailure("Location Required — Verification Declined", msg);
+        },
+        { enableHighAccuracy: true, timeout: 14000, maximumAge: 0 }
+      );
+    };
+
+    const showLocationFailure = (heading, detailHtml, coordsText = "") => {
+      openModal(
+        `
+        <div class="modal-header">
+          <h3 class="modal-title">${esc(title)}</h3>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+        </div>
+        ${stepperHtml("failed")}
+        <div class="verify-box-center">
+          <div class="verify-radar declined">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </div>
+          <h4 style="margin:0 0 8px;font-size:16px;color:var(--danger);">${esc(heading)}</h4>
+          <p style="margin:0;color:var(--text-secondary);font-size:13px;">${detailHtml}</p>
+          ${coordsText ? `<div class="coord-readout">${coordsText}</div>` : ""}
+          <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" id="retry-loc-btn" class="btn btn-primary">Retry Location Scan</button>
+            <button type="button" class="btn btn-neu" data-close-modal>Cancel</button>
+          </div>
+        </div>
+      `
+      );
+      const retry = $("#retry-loc-btn");
+      if (retry) retry.addEventListener("click", renderLocationStep);
+    };
+
+    const renderCameraStep = () => {
+      openModal(
+        `
+        <div class="modal-header">
+          <h3 class="modal-title">${esc(title)}</h3>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+        </div>
+        ${stepperHtml("active")}
+        <div id="camera-container">
+          <div class="camera-stage" id="cam-stage">
+            <video id="cam-video" autoplay playsinline muted></video>
+            <div class="scan-overlay" style="background:transparent;">
+              <div class="scan-frame" style="border-style:dashed;opacity:0.65;"></div>
+              <span class="scan-badge">Position your face clearly inside the frame</span>
+            </div>
+          </div>
+          <div id="cam-error" class="auth-alert error hidden" style="margin-top:12px;"></div>
+          <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" id="capture-photo-btn" class="btn btn-primary" disabled>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              <span>Capture &amp; Scan Photo</span>
+            </button>
+            <button type="button" class="btn btn-neu" data-close-modal>Cancel</button>
+          </div>
+        </div>
+      `,
+        { dismissible: false }
+      );
+
+      const video = $("#cam-video");
+      const captureBtn = $("#capture-photo-btn");
+      const errEl = $("#cam-error");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        errEl.textContent = "Camera access is not supported in this browser. Verification cannot continue.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      navigator.mediaDevices
+        .getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false })
+        .then((stream) => {
+          state.activeStream = stream;
+          video.srcObject = stream;
+          captureBtn.disabled = false;
+        })
+        .catch(() => {
+          errEl.textContent = "Camera permission was denied or no camera device was found. Please enable your camera and try again.";
+          errEl.classList.remove("hidden");
+        });
+
+      captureBtn.addEventListener("click", () => {
+        if (!video.videoWidth) return;
+        const canvas = document.createElement("canvas");
+        const w = Math.min(640, video.videoWidth);
+        const h = Math.round((video.videoHeight / video.videoWidth) * w);
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        // Mirror horizontally to match preview
+        ctx.translate(w, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, 0, 0, w, h);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        result.photoDataUrl = dataUrl;
+        stopCameraStream();
+
+        // Show animated biometric scan overlay
+        const stage = $("#cam-stage");
+        stage.innerHTML = `
+          <img src="${dataUrl}" alt="Captured verification photo" />
+          <div class="scan-overlay">
+            <div class="scan-frame"></div>
+            <div class="scan-line"></div>
+            <span class="scan-badge">Scanning captured photo...</span>
+          </div>
+        `;
+        captureBtn.disabled = true;
+        captureBtn.innerHTML = `<span>Scanning...</span>`;
+
+        setTimeout(() => {
+          stepIdx++;
+          runStep();
+        }, 1600);
+      });
+    };
+
+    const finishSuccess = async () => {
+      openModal(
+        `
+        <div class="modal-header">
+          <h3 class="modal-title">Verification Complete</h3>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+        </div>
+        ${stepperHtml("done")}
+        <div class="verify-box-center">
+          <div class="verify-radar passed">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h4 style="margin:0 0 6px;font-size:17px;color:var(--success);">Verified &amp; Locked Permanently</h4>
+          <p style="margin:0;color:var(--text-secondary);font-size:13px;">
+            Your attendance record has been saved to History. It cannot be altered or deleted and is ready for PDF download.
+          </p>
+          <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;" id="verified-actions">
+            <button type="button" class="btn btn-primary" id="verified-dl-pdf">Download PDF</button>
+            <button type="button" class="btn btn-neu" id="verified-go-history">View in History</button>
+          </div>
+        </div>
+      `
+      );
+
+      const savedRecord = await onVerified(result);
+      $("#verified-dl-pdf").addEventListener("click", async () => {
+        const name = await window.ABSU_PDF.downloadRecordPDF(savedRecord);
+        toast(`Downloaded ${name}`, "success");
+      });
+      $("#verified-go-history").addEventListener("click", () => {
+        closeModal();
+        navigate("history");
+      });
+    };
+
+    runStep();
+  }
+
+  /* ----------------------------------------------------------------------
+   * VIEW 1: Dashboard (4 Large Buttons Side by Side)
+   * ---------------------------------------------------------------------- */
+  function renderDashboard(main) {
+    const u = state.currentUser;
+    const records = getUserRecords();
+    const lecCount = records.filter((r) => r.type === "lecturer").length;
+    const stuCount = records.filter((r) => r.type === "student").length;
+    const repCount = records.filter((r) => r.type === "courserep").length;
+    const draftCount = getUserDrafts().length;
+
+    main.innerHTML = `
+      <div class="welcome-banner">
+        <div>
+          <h1 class="welcome-title">Welcome, ${esc(firstName(u.name))}</h1>
+          <p class="welcome-meta">${esc(u.department)} &bull; ${esc(u.level)} &bull; Session ${esc(u.session)}</p>
+        </div>
+        <div class="campus-status-chip">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>ABSU Uturu Geofence Active (${formatDistance(DATA.university.geofenceRadiusMeters)})</span>
+        </div>
+      </div>
+
+      <div class="four-tile-grid" aria-label="Attendance Order Actions">
+        <!-- 1. Lecturers -->
+        <button type="button" class="dash-tile tile-lecturer" data-nav="lecturer">
+          <span class="tile-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </span>
+          <h2 class="tile-title">Lecturers</h2>
+          <p class="tile-desc">Mark lecture taught with date, signature, ABSU location scan &amp; photo capture.</p>
+          <span class="tile-footer">
+            <span>Open module &rarr;</span>
+            <span class="tile-badge">${lecCount}</span>
+          </span>
+        </button>
+
+        <!-- 2. Student Attendance -->
+        <button type="button" class="dash-tile tile-student" data-nav="student">
+          <span class="tile-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <polyline points="17 11 19 13 23 9"></polyline>
+            </svg>
+          </span>
+          <h2 class="tile-title">Student Attendance</h2>
+          <p class="tile-desc">Enter course &amp; signature, capture camera photo first, then verify ABSU location.</p>
+          <span class="tile-footer">
+            <span>Open module &rarr;</span>
+            <span class="tile-badge">${stuCount}</span>
+          </span>
+        </button>
+
+        <!-- 3. Course Rep / Assistant Course Rep -->
+        <button type="button" class="dash-tile tile-rep" data-nav="courserep">
+          <span class="tile-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </span>
+          <h2 class="tile-title">Course Rep / Assistant</h2>
+          <p class="tile-desc">Log daily courses, return end-of-day to tick lecturers who attended, then lock &amp; save.</p>
+          <span class="tile-footer">
+            <span>Open module &rarr;</span>
+            <span class="tile-badge">${draftCount ? `${draftCount} pending` : repCount}</span>
+          </span>
+        </button>
+
+        <!-- 4. History -->
+        <button type="button" class="dash-tile tile-history" data-nav="history">
+          <span class="tile-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </span>
+          <h2 class="tile-title">History</h2>
+          <p class="tile-desc">Browse locked, immutable records and download official PDF attendance slips.</p>
+          <span class="tile-footer">
+            <span>View records &rarr;</span>
+            <span class="tile-badge">${records.length}</span>
+          </span>
+        </button>
+      </div>
+
+      ${
+        records.length
+          ? `
+        <div class="dash-recent-strip">
+          <h3 class="section-heading">Recent Locked Records</h3>
+          <div class="record-grid">
+            ${records.slice(0, 2).map(renderRecordCardHTML).join("")}
+          </div>
+        </div>`
+          : ""
+      }
+    `;
+
+    bindRecordCardActions(main);
+  }
+
+  /* ----------------------------------------------------------------------
+   * VIEW 2: Lecturers Module (Location FIRST -> Camera Scan SECOND)
+   * ---------------------------------------------------------------------- */
+  function renderLecturerView(main) {
+    const u = state.currentUser;
+    main.innerHTML = `
+      <div class="view-header">
+        <div class="view-header-left">
+          <button type="button" class="back-btn" data-nav="dashboard">&larr; Back to Dashboard</button>
+          <h1 class="page-title">Lecturers Verification</h1>
+          <p class="page-subtitle">Record a lecture delivered today. Location is checked inside ABSU Uturu before photo capture.</p>
+        </div>
+        <span class="pill pill-success">GPS &rarr; Camera &rarr; Locked PDF</span>
+      </div>
+
+      <div class="module-layout">
+        <form id="lecturer-form" class="neu-panel" novalidate>
+          <div class="form-grid">
+            <div class="app-field">
+              <label for="lec-date">Lecture Date</label>
+              <input id="lec-date" class="app-input" type="date" value="${todayISO()}" required />
+            </div>
+            <div class="app-field">
+              <label for="lec-added-stamp">Added Date &amp; Time</label>
+              <input id="lec-added-stamp" class="app-input" type="text" value="${esc(nowTimeLabel())}" readonly />
+            </div>
+            <div class="app-field">
+              <label for="lec-course-code">Course Code</label>
+              <input id="lec-course-code" class="app-input" type="text" placeholder="e.g. CSC 201" required />
+            </div>
+            <div class="app-field">
+              <label for="lec-course-title">Course Name / Title</label>
+              <input id="lec-course-title" class="app-input" type="text" placeholder="e.g. Computer Programming I" required />
+            </div>
+            <div class="app-field">
+              <label for="lec-faculty">Faculty</label>
+              <select id="lec-faculty" class="app-select" required></select>
+            </div>
+            <div class="app-field">
+              <label for="lec-department">Department Taught</label>
+              <select id="lec-department" class="app-select" required></select>
+            </div>
+            <div class="app-field">
+              <label for="lec-level">Level Taught</label>
+              <select id="lec-level" class="app-select" required></select>
+            </div>
+            <div class="app-field">
+              <label for="lec-topic">Topic Taught (optional)</label>
+              <input id="lec-topic" class="app-input" type="text" placeholder="Brief lecture topic" />
+            </div>
+            <div class="app-field span-2">
+              <label>Lecturer Signature</label>
+              <div class="sig-wrap">
+                <canvas id="lec-sig-canvas" class="sig-canvas"></canvas>
+                <div class="sig-hint">Sign above using mouse or finger</div>
+              </div>
+              <div class="sig-toolbar">
+                <span>Required to lock verification</span>
+                <button type="button" id="lec-sig-clear" class="btn btn-neu btn-sm">Clear Signature</button>
+              </div>
+            </div>
+            <div class="span-2">
+              <button type="submit" class="btn btn-primary btn-block" style="padding:14px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Verify Location &amp; Capture Photo</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <aside class="neu-panel">
+          <h3 class="section-heading">Verification Sequence</h3>
+          <ul class="steps-list">
+            <li class="step-row">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Enter Lecture Details &amp; Sign</strong>
+                <span>Add date, course code, course title, department, level, and your digital signature.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Turn On &amp; Scan Location</strong>
+                <span>App checks your GPS coordinates against Abia State University, Uturu (${formatDistance(DATA.university.geofenceRadiusMeters)} radius). Outside locations are declined.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Camera Photo Capture &amp; Scan</strong>
+                <span>Your live picture is captured and scanned to confirm presence.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">4</span>
+              <div>
+                <strong>Locked Forever &amp; PDF Ready</strong>
+                <span>Saved permanently to History with zero alteration allowed and instant PDF download.</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    `;
+
+    populateFacultySelect($("#lec-faculty"), u.faculty);
+    populateDeptSelect($("#lec-department"), u.faculty, u.department);
+    populateSimpleSelect($("#lec-level"), DATA.levels, "Select level...", u.level);
+    $("#lec-faculty").addEventListener("change", (e) => {
+      populateDeptSelect($("#lec-department"), e.target.value, "");
+    });
+
+    const sigPad = attachSignaturePad("lec-sig-canvas", "lec-sig-clear");
+
+    $("#lecturer-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = $("#lec-date").value;
+      const addedDate = $("#lec-added-stamp").value;
+      const courseCode = $("#lec-course-code").value.trim().toUpperCase();
+      const courseTitle = $("#lec-course-title").value.trim();
+      const faculty = $("#lec-faculty").value;
+      const department = $("#lec-department").value;
+      const level = $("#lec-level").value;
+      const topic = $("#lec-topic").value.trim();
+
+      if (!date || !courseCode || !courseTitle || !faculty || !department || !level) {
+        toast("Please fill in date, course code, course title, faculty, department, and level.", "error");
+        return;
+      }
+      if (sigPad.isEmpty()) {
+        toast("Please draw your signature before verifying.", "error");
+        return;
+      }
+
+      const signatureDataUrl = sigPad.toDataURL();
+
+      // Exact requested order for Lecturers: Location FIRST, then Camera
+      startVerificationWorkflow({
+        title: "Lecturer Verification",
+        sequence: ["location", "camera"],
+        onVerified: async ({ location, photoDataUrl }) => {
+          const verifiedAt = new Date().toISOString();
+          const hash = await sha256Hex(
+            `${u.email}|lecturer|${courseCode}|${date}|${verifiedAt}|${location.lat},${location.lng}`
+          );
+          const record = {
+            id: generateRecordId("LEC"),
+            type: "lecturer",
+            userName: u.name,
+            userEmail: u.email,
+            session: u.session,
+            faculty,
+            department,
+            level,
+            date,
+            addedDate,
+            courseCode,
+            courseTitle,
+            topic,
+            signatureDataUrl,
+            photoDataUrl,
+            location,
+            verifiedAt,
+            verifiedAtFormatted: nowTimeLabel(),
+            verificationSequence: "Location Scan -> Camera Capture",
+            hash,
+            locked: true,
+          };
+          addImmutableRecord(record);
+          return record;
+        },
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+   * VIEW 3: Student Attendance Module (Camera FIRST -> Location SECOND)
+   * ---------------------------------------------------------------------- */
+  function renderStudentView(main) {
+    const u = state.currentUser;
+    main.innerHTML = `
+      <div class="view-header">
+        <div class="view-header-left">
+          <button type="button" class="back-btn" data-nav="dashboard">&larr; Back to Dashboard</button>
+          <h1 class="page-title">Student Attendance</h1>
+          <p class="page-subtitle">Enter course details &amp; sign. Your camera captures your photo FIRST, then ABSU location is verified.</p>
+        </div>
+        <span class="pill pill-info">Camera &rarr; GPS &rarr; Locked PDF</span>
+      </div>
+
+      <div class="module-layout">
+        <form id="student-form" class="neu-panel" novalidate>
+          <div class="form-grid">
+            <div class="app-field">
+              <label for="stu-course-code">Course Code</label>
+              <input id="stu-course-code" class="app-input" type="text" placeholder="e.g. CSC 201" required />
+            </div>
+            <div class="app-field">
+              <label for="stu-course-name">Course Name</label>
+              <input id="stu-course-name" class="app-input" type="text" placeholder="e.g. Computer Programming I" required />
+            </div>
+            <div class="app-field">
+              <label for="stu-date">Attendance Date</label>
+              <input id="stu-date" class="app-input" type="date" value="${todayISO()}" required />
+            </div>
+            <div class="app-field">
+              <label for="stu-level">Level</label>
+              <select id="stu-level" class="app-select" required></select>
+            </div>
+            <div class="app-field span-2">
+              <label for="stu-department">Department</label>
+              <select id="stu-department" class="app-select" required></select>
+            </div>
+            <div class="app-field span-2">
+              <label>Student Signature</label>
+              <div class="sig-wrap">
+                <canvas id="stu-sig-canvas" class="sig-canvas"></canvas>
+                <div class="sig-hint">Sign above using mouse or finger</div>
+              </div>
+              <div class="sig-toolbar">
+                <span>Required before camera capture</span>
+                <button type="button" id="stu-sig-clear" class="btn btn-neu btn-sm">Clear Signature</button>
+              </div>
+            </div>
+            <div class="span-2">
+              <button type="submit" class="btn btn-primary btn-block" style="padding:14px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                <span>Open Camera &amp; Verify Attendance</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <aside class="neu-panel">
+          <h3 class="section-heading">Verification Sequence</h3>
+          <ul class="steps-list">
+            <li class="step-row">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Course Details &amp; Signature</strong>
+                <span>Fill in your course code, course name, department, level, date, and digital signature.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Camera Comes Up First</strong>
+                <span>Capture your live selfie photo and pass the biometric frame scan.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">3</span>
+              <div>
+                <strong>ABSU Location Verification</strong>
+                <span>After capture, location access is required. Anything outside Abia State University, Uturu is declined.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">4</span>
+              <div>
+                <strong>Saved &amp; Immutable PDF</strong>
+                <span>Locked in History — cannot be altered, ready to download as an official PDF.</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    `;
+
+    populateSimpleSelect($("#stu-level"), DATA.levels, "Select level...", u.level);
+    const allDepts = Object.values(DATA.faculties).flat().sort();
+    populateSimpleSelect($("#stu-department"), allDepts, "Select department...", u.department);
+    const sigPad = attachSignaturePad("stu-sig-canvas", "stu-sig-clear");
+
+    $("#student-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const courseCode = $("#stu-course-code").value.trim().toUpperCase();
+      const courseTitle = $("#stu-course-name").value.trim();
+      const date = $("#stu-date").value;
+      const level = $("#stu-level").value;
+      const department = $("#stu-department").value;
+
+      if (!courseCode || !courseTitle || !date || !level || !department) {
+        toast("Please fill in course code, course name, date, level, and department.", "error");
+        return;
+      }
+      if (sigPad.isEmpty()) {
+        toast("Please provide your signature first.", "error");
+        return;
+      }
+
+      const signatureDataUrl = sigPad.toDataURL();
+
+      // Exact requested order for Student Attendance: Camera FIRST, then Location
+      startVerificationWorkflow({
+        title: "Student Attendance Verification",
+        sequence: ["camera", "location"],
+        onVerified: async ({ location, photoDataUrl }) => {
+          const verifiedAt = new Date().toISOString();
+          const hash = await sha256Hex(
+            `${u.email}|student|${courseCode}|${date}|${verifiedAt}|${location.lat},${location.lng}`
+          );
+          const record = {
+            id: generateRecordId("STU"),
+            type: "student",
+            userName: u.name,
+            userEmail: u.email,
+            session: u.session,
+            faculty: u.faculty,
+            department,
+            level,
+            date,
+            courseCode,
+            courseTitle,
+            signatureDataUrl,
+            photoDataUrl,
+            location,
+            verifiedAt,
+            verifiedAtFormatted: nowTimeLabel(),
+            verificationSequence: "Camera Capture -> Location Scan",
+            hash,
+            locked: true,
+          };
+          addImmutableRecord(record);
+          return record;
+        },
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+   * VIEW 4: Course Rep / Assistant Course Rep Module
+   * Two-stage workflow:
+   *   1) Create daily schedule draft (select/type courses, dept, level, date)
+   *   2) End-of-day: check lecturers who attended -> Verify & Lock -> PDF
+   * ---------------------------------------------------------------------- */
+  function renderCourseRepView(main) {
+    const u = state.currentUser;
+    const drafts = getUserDrafts();
+    const allDepts = Object.values(DATA.faculties).flat().sort();
+
+    main.innerHTML = `
+      <div class="view-header">
+        <div class="view-header-left">
+          <button type="button" class="back-btn" data-nav="dashboard">&larr; Back to Dashboard</button>
+          <h1 class="page-title">Course Rep / Assistant Order</h1>
+          <p class="page-subtitle">Schedule the day's courses now, then return at end of day to mark which lecturers attended.</p>
+        </div>
+        <span class="pill pill-warning">Draft &rarr; End-of-Day Tick &rarr; Lock</span>
+      </div>
+
+      <div class="module-layout">
+        <!-- Stage 1: Create Daily Course List -->
+        <div class="neu-panel">
+          <h3 class="section-heading">1. Set Up Courses for the Day</h3>
+          <div class="form-grid">
+            <div class="app-field span-2">
+              <label>Your Role</label>
+              <div class="role-switch-group">
+                <button type="button" class="role-switch-btn ${state.repRole === "Course Rep" ? "active" : ""}" data-rep-role="Course Rep">Course Rep</button>
+                <button type="button" class="role-switch-btn ${state.repRole === "Assistant Course Rep" ? "active" : ""}" data-rep-role="Assistant Course Rep">Assistant Course Rep</button>
+              </div>
+            </div>
+            <div class="app-field">
+              <label for="rep-date">Day / Date</label>
+              <input id="rep-date" class="app-input" type="date" value="${todayISO()}" />
+            </div>
+            <div class="app-field">
+              <label for="rep-level">Level</label>
+              <select id="rep-level" class="app-select"></select>
+            </div>
+            <div class="app-field span-2">
+              <label for="rep-department">Department</label>
+              <select id="rep-department" class="app-select"></select>
+            </div>
+          </div>
+
+          <div class="course-adder-box" style="margin-top:16px;">
+            <label style="font-size:12px;font-weight:700;color:var(--text-secondary);">Type a Course to Add</label>
+            <div class="form-grid" style="margin-top:8px;">
+              <input id="rep-add-code" class="app-input" type="text" placeholder="Code (e.g. CSC 201)" />
+              <input id="rep-add-title" class="app-input" type="text" placeholder="Course title" />
+              <input id="rep-add-lecturer" class="app-input" type="text" placeholder="Lecturer name (optional)" />
+              <button type="button" id="rep-add-btn" class="btn btn-neu">+ Add Course</button>
+            </div>
+
+            <div style="margin-top:12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;">Or quick-select common ABSU courses:</span>
+              <div class="course-chips" id="rep-course-chips">
+                ${DATA.suggestedCourses
+                  .slice(0, 10)
+                  .map(
+                    (c) =>
+                      `<button type="button" class="course-chip" data-chip-code="${esc(c.code)}" data-chip-title="${esc(c.title)}" data-chip-lec="${esc(c.lecturer)}">+ ${esc(c.code)}</button>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+
+          <div id="rep-staged-courses" class="course-list-items"></div>
+
+          <div style="margin-top:16px;">
+            <button type="button" id="rep-save-draft-btn" class="btn btn-primary btn-block">
+              Save Daily Order for End-of-Day Checkoff
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 2: Pending Drafts to Finalize End of Day -->
+        <aside class="neu-panel">
+          <h3 class="section-heading">2. End-of-Day Lecturer Checkoff (${drafts.length})</h3>
+          <p style="margin:0 0 14px;font-size:12.5px;color:var(--text-secondary);">
+            Return here at the end of the day to tick the boxes of lecturers who held their classes, then verify &amp; lock permanently.
+          </p>
+          <div id="rep-drafts-list">
+            ${
+              drafts.length
+                ? drafts
+                    .map(
+                      (d) => `
+                  <div class="draft-card" data-draft-card="${esc(d.id)}">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                      <div>
+                        <strong style="font-size:14px;">${esc(d.department)} &bull; ${esc(d.level)}</strong>
+                        <div style="font-size:12px;color:var(--text-muted);">${esc(d.repRole)} &bull; ${esc(d.date)}</div>
+                      </div>
+                      <span class="pill pill-warning">Pending</span>
+                    </div>
+
+                    ${d.courses
+                      .map(
+                        (c, idx) => `
+                      <div class="draft-check-row">
+                        <label class="draft-check-label">
+                          <input type="checkbox" data-draft-check="${esc(d.id)}" data-course-idx="${idx}" ${c.attended ? "checked" : ""} />
+                          <div style="min-width:0;">
+                            <div style="font-size:12.5px;font-weight:700;color:var(--text);">${esc(c.code)} — ${esc(c.title)}</div>
+                            <div style="font-size:11.5px;color:var(--text-muted);">${esc(c.lecturer || "Lecturer not specified")}</div>
+                          </div>
+                        </label>
+                        <span class="pill ${c.attended ? "pill-success" : "pill-slate"}">${c.attended ? "Attended" : "Pending"}</span>
+                      </div>
+                    `
+                      )
+                      .join("")}
+
+                    <div style="margin-top:12px;">
+                      <label style="font-size:11.5px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:6px;">Rep Sign-Off Signature</label>
+                      <div class="sig-wrap">
+                        <canvas id="rep-sig-${esc(d.id)}" class="sig-canvas" style="height:110px;"></canvas>
+                        <div class="sig-hint" style="bottom:16px;">Sign to confirm end-of-day report</div>
+                      </div>
+                      <div class="sig-toolbar">
+                        <span>${d.courses.filter((x) => x.attended).length} / ${d.courses.length} attended</span>
+                        <button type="button" id="rep-sig-clear-${esc(d.id)}" class="btn btn-neu btn-sm">Clear</button>
+                      </div>
+                    </div>
+
+                    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-finalize-draft="${esc(d.id)}">Verify, Lock &amp; Save</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-delete-draft="${esc(d.id)}">Discard Draft</button>
+                    </div>
+                  </div>
+                `
+                    )
+                    .join("")
+                : `
+                <div class="empty-state" style="padding:28px 16px;">
+                  <h3>No pending daily orders</h3>
+                  <p style="margin-bottom:0;">Add today's courses on the left and click Save Daily Order so you can tick off lecturers at the end of the day.</p>
+                </div>
+              `
+            }
+          </div>
+        </aside>
+      </div>
+    `;
+
+    populateSimpleSelect($("#rep-level"), DATA.levels, "Select level...", u.level);
+    populateSimpleSelect($("#rep-department"), allDepts, "Select department...", u.department);
+
+    const renderStaged = () => {
+      const box = $("#rep-staged-courses");
+      if (!state.repDraftCourses.length) {
+        box.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:12px;">No courses added yet for today.</div>`;
+        return;
+      }
+      box.innerHTML = state.repDraftCourses
+        .map(
+          (c, i) => `
+          <div class="course-item-card">
+            <div class="course-item-info">
+              <div class="course-item-code">${esc(c.code)}</div>
+              <div class="course-item-title">${esc(c.title)}</div>
+              <div class="course-item-lecturer">${esc(c.lecturer || "Lecturer TBD")}</div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" data-remove-staged="${i}">Remove</button>
+          </div>
+        `
+        )
+        .join("");
+      $$("[data-remove-staged]", box).forEach((btn) =>
+        btn.addEventListener("click", () => {
+          state.repDraftCourses.splice(Number(btn.dataset.removeStaged), 1);
+          renderStaged();
+        })
+      );
+    };
+
+    renderStaged();
+
+    $$("[data-rep-role]", main).forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.repRole = btn.dataset.repRole;
+        $$("[data-rep-role]", main).forEach((b) =>
+          b.classList.toggle("active", b.dataset.repRole === state.repRole)
+        );
+      })
+    );
+
+    const addCourse = (code, title, lecturer) => {
+      const cCode = code.trim().toUpperCase();
+      const cTitle = title.trim();
+      if (!cCode || !cTitle) {
+        toast("Please enter both a course code and course title.", "error");
+        return;
+      }
+      if (state.repDraftCourses.some((x) => x.code === cCode)) {
+        toast(`${cCode} is already in today's list.`, "warning");
+        return;
+      }
+      state.repDraftCourses.push({
+        code: cCode,
+        title: cTitle,
+        lecturer: lecturer.trim(),
+        attended: false,
+      });
+      renderStaged();
+    };
+
+    $("#rep-add-btn").addEventListener("click", () => {
+      addCourse(
+        $("#rep-add-code").value,
+        $("#rep-add-title").value,
+        $("#rep-add-lecturer").value
+      );
+      $("#rep-add-code").value = "";
+      $("#rep-add-title").value = "";
+      $("#rep-add-lecturer").value = "";
+    });
+
+    $$("[data-chip-code]", main).forEach((chip) =>
+      chip.addEventListener("click", () => {
+        addCourse(chip.dataset.chipCode, chip.dataset.chipTitle, chip.dataset.chipLec);
+      })
+    );
+
+    $("#rep-save-draft-btn").addEventListener("click", () => {
+      const date = $("#rep-date").value;
+      const level = $("#rep-level").value;
+      const department = $("#rep-department").value;
+      if (!date || !level || !department) {
+        toast("Please select date, level, and department.", "error");
+        return;
+      }
+      if (!state.repDraftCourses.length) {
+        toast("Add at least one course for the day before saving.", "error");
+        return;
+      }
+      const allDrafts = getDrafts();
+      allDrafts.unshift({
+        id: "DRF-" + Date.now().toString(36).toUpperCase(),
+        userEmail: u.email,
+        userName: u.name,
+        repRole: state.repRole,
+        faculty: u.faculty,
+        department,
+        level,
+        date,
+        courses: state.repDraftCourses.map((c) => ({ ...c })),
+        createdAt: new Date().toISOString(),
+      });
+      saveDrafts(allDrafts);
+      state.repDraftCourses = [];
+      toast("Daily course schedule saved! Return at end of day to tick attended lecturers.", "success");
+      renderCourseRepView(main);
+    });
+
+    // Wire checkboxes & signature pads for each pending draft
+    const sigPads = {};
+    drafts.forEach((d) => {
+      sigPads[d.id] = attachSignaturePad(`rep-sig-${d.id}`, `rep-sig-clear-${d.id}`);
+    });
+
+    $$("[data-draft-check]", main).forEach((chk) =>
+      chk.addEventListener("change", () => {
+        const draftId = chk.dataset.draftCheck;
+        const idx = Number(chk.dataset.courseIdx);
+        const allDrafts = getDrafts();
+        const draft = allDrafts.find((x) => x.id === draftId);
+        if (draft && draft.courses[idx]) {
+          draft.courses[idx].attended = chk.checked;
+          saveDrafts(allDrafts);
+          renderCourseRepView(main);
+        }
+      })
+    );
+
+    $$("[data-delete-draft]", main).forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.deleteDraft;
+        const next = getDrafts().filter((x) => x.id !== id);
+        saveDrafts(next);
+        toast("Draft discarded.", "info");
+        renderCourseRepView(main);
+      })
+    );
+
+    $$("[data-finalize-draft]", main).forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.finalizeDraft;
+        const draft = getDrafts().find((x) => x.id === id);
+        if (!draft) return;
+        const pad = sigPads[id];
+        if (!pad || pad.isEmpty()) {
+          toast("Please sign off on this daily order before verifying & locking.", "error");
+          return;
+        }
+        const signatureDataUrl = pad.toDataURL();
+
+        startVerificationWorkflow({
+          title: `${draft.repRole} Verification`,
+          sequence: ["location", "camera"],
+          onVerified: async ({ location, photoDataUrl }) => {
+            const verifiedAt = new Date().toISOString();
+            const attendedCount = draft.courses.filter((c) => c.attended).length;
+            const hash = await sha256Hex(
+              `${u.email}|courserep|${draft.department}|${draft.date}|${attendedCount}/${draft.courses.length}|${verifiedAt}`
+            );
+            const record = {
+              id: generateRecordId("REP"),
+              type: "courserep",
+              repRole: draft.repRole,
+              userName: u.name,
+              userEmail: u.email,
+              session: u.session,
+              faculty: draft.faculty,
+              department: draft.department,
+              level: draft.level,
+              date: draft.date,
+              courses: draft.courses,
+              signatureDataUrl,
+              photoDataUrl,
+              location,
+              verifiedAt,
+              verifiedAtFormatted: nowTimeLabel(),
+              verificationSequence: "Location Scan -> Camera Capture",
+              hash,
+              locked: true,
+            };
+            addImmutableRecord(record);
+            // Remove finalized draft
+            saveDrafts(getDrafts().filter((x) => x.id !== id));
+            return record;
+          },
+        });
+      })
+    );
+  }
+
+  /* ----------------------------------------------------------------------
+   * VIEW 5: History (Immutable Locked Records + PDF Download)
+   * ---------------------------------------------------------------------- */
+  function renderRecordCardHTML(r) {
+    const typeLabel =
+      r.type === "lecturer"
+        ? "Lecturer"
+        : r.type === "student"
+        ? "Student"
+        : r.repRole || "Course Rep";
+    const pillClass =
+      r.type === "lecturer"
+        ? "pill-success"
+        : r.type === "student"
+        ? "pill-info"
+        : "pill-warning";
+    const title =
+      r.type === "courserep"
+        ? `${r.department} (${r.level})`
+        : `${r.courseCode || ""} — ${r.courseTitle || "Attendance"}`;
+    const subExtra =
+      r.type === "courserep"
+        ? `${(r.courses || []).filter((c) => c.attended).length} / ${(r.courses || []).length} lecturers attended`
+        : `${r.department} • ${r.level}`;
+
+    return `
+      <article class="record-card" data-record-id="${esc(r.id)}">
+        <div class="record-card-top">
+          <div style="min-width:0;">
+            <h4 class="record-card-title">${esc(title)}</h4>
+            <p class="record-card-meta">${esc(subExtra)}</p>
+          </div>
+          <span class="pill ${pillClass}">${esc(typeLabel)}</span>
+        </div>
+
+        <div class="record-details-mini">
+          <div>
+            <span>Date</span>
+            <strong>${esc(r.date)}</strong>
+          </div>
+          <div>
+            <span>Record ID</span>
+            <strong>${esc(r.id)}</strong>
+          </div>
+          <div>
+            <span>Status</span>
+            <strong style="color:var(--success);">Verified &amp; Locked</strong>
+          </div>
+          <div>
+            <span>Campus Distance</span>
+            <strong>${r.location && typeof r.location.distanceMeters === "number" ? formatDistance(r.location.distanceMeters) : "ABSU Uturu"}</strong>
+          </div>
+        </div>
+
+        <div class="record-card-actions">
+          <button type="button" class="btn btn-neu btn-sm" style="flex:1;" data-view-record="${esc(r.id)}">View Details</button>
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-dl-record="${esc(r.id)}">Download PDF</button>
+        </div>
+      </article>
+    `;
+  }
+
+  function bindRecordCardActions(root) {
+    $$("[data-view-record]", root).forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const rec = getUserRecords().find((r) => r.id === btn.dataset.viewRecord);
+        if (rec) openRecordDetailModal(rec);
+      })
+    );
+    $$("[data-dl-record]", root).forEach((btn) =>
+      btn.addEventListener("click", async () => {
+        const rec = getUserRecords().find((r) => r.id === btn.dataset.dlRecord);
+        if (!rec) return;
+        const filename = await window.ABSU_PDF.downloadRecordPDF(rec);
+        toast(`Downloaded ${filename}`, "success");
+      })
+    );
+  }
+
+  function openRecordDetailModal(r) {
+    const loc = r.location || {};
+    const coords =
+      typeof loc.lat === "number" && typeof loc.lng === "number"
+        ? `${loc.lat.toFixed(6)}, ${loc.lng.toFixed(6)}`
+        : "N/A";
+
+    const courseTable =
+      r.type === "courserep" && Array.isArray(r.courses)
+        ? `
+        <div style="margin-top:16px;">
+          <h4 style="margin:0 0 8px;font-size:13px;color:var(--text-secondary);">Daily Lecturer Attendance Log</h4>
+          ${r.courses
+            .map(
+              (c) => `
+              <div class="draft-check-row" style="margin-top:6px;">
+                <div>
+                  <strong style="font-size:12.5px;">${esc(c.code)} — ${esc(c.title)}</strong>
+                  <div style="font-size:11.5px;color:var(--text-muted);">${esc(c.lecturer || "—")}</div>
+                </div>
+                <span class="pill ${c.attended ? "pill-success" : "pill-danger"}">${c.attended ? "Attended" : "Not Held"}</span>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      `
+        : "";
+
+    openModal(
+      `
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">${esc(r.id)}</h3>
+          <div style="font-size:12px;color:var(--success);font-weight:600;margin-top:2px;">Locked Immutable Record &bull; Cannot Be Altered</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      </div>
+
+      <div class="record-details-mini" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;">
+        <div><span>Full Name</span><strong>${esc(r.userName)}</strong></div>
+        <div><span>Portal Email</span><strong>${esc(r.userEmail)}</strong></div>
+        <div><span>Faculty</span><strong>${esc(r.faculty)}</strong></div>
+        <div><span>Department</span><strong>${esc(r.department)}</strong></div>
+        <div><span>Level</span><strong>${esc(r.level)}</strong></div>
+        <div><span>Date</span><strong>${esc(r.date)}</strong></div>
+        ${
+          r.type !== "courserep"
+            ? `<div><span>Course Code</span><strong>${esc(r.courseCode)}</strong></div>
+               <div><span>Course Title</span><strong>${esc(r.courseTitle)}</strong></div>`
+            : `<div><span>Role</span><strong>${esc(r.repRole)}</strong></div>
+               <div><span>Session</span><strong>${esc(r.session)}</strong></div>`
+        }
+        <div><span>Verified Coordinates</span><strong>${esc(coords)}</strong></div>
+        <div><span>Verification Time</span><strong>${esc(r.verifiedAtFormatted || r.verifiedAt)}</strong></div>
+        <div style="grid-column:1 / -1;"><span>Integrity SHA-256 Hash</span><strong style="font-family:monospace;font-size:11px;">${esc(r.hash || "LOCKED")}</strong></div>
+      </div>
+
+      ${courseTable}
+
+      <div class="detail-media-grid">
+        <div class="detail-media-box">
+          <div class="media-label">Verified Photo Capture</div>
+          ${r.photoDataUrl ? `<img src="${r.photoDataUrl}" alt="Verified capture" />` : `<div style="padding:20px;text-align:center;font-size:12px;color:var(--text-muted);">No image</div>`}
+        </div>
+        <div class="detail-media-box sig-bg">
+          <div class="media-label" style="color:#5c6b7c;">Digital Signature</div>
+          ${r.signatureDataUrl ? `<img src="${r.signatureDataUrl}" alt="Digital signature" />` : `<div style="padding:20px;text-align:center;font-size:12px;color:#6c7c8e;">No signature</div>`}
+        </div>
+      </div>
+
+      <div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" class="btn btn-neu" data-close-modal>Close</button>
+        <button type="button" class="btn btn-primary" id="modal-dl-pdf">Download PDF</button>
+      </div>
+    `,
+      { wide: true }
+    );
+
+    $("#modal-dl-pdf").addEventListener("click", async () => {
+      const filename = await window.ABSU_PDF.downloadRecordPDF(r);
+      toast(`Downloaded ${filename}`, "success");
+    });
+  }
+
+  function renderHistoryView(main) {
+    const all = getUserRecords();
+    const filter = state.historyFilter;
+    const query = state.historySearch.trim().toLowerCase();
+
+    const filtered = all.filter((r) => {
+      if (filter !== "all" && r.type !== filter) return false;
+      if (!query) return true;
+      const hay = [
+        r.id,
+        r.courseCode,
+        r.courseTitle,
+        r.department,
+        r.level,
+        r.date,
+        r.userName,
+        r.repRole,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(query);
+    });
+
+    main.innerHTML = `
+      <div class="view-header">
+        <div class="view-header-left">
+          <button type="button" class="back-btn" data-nav="dashboard">&larr; Back to Dashboard</button>
+          <h1 class="page-title">Verification History</h1>
+          <p class="page-subtitle">All verified records are permanently locked — they cannot be altered, only viewed or downloaded as PDF.</p>
+        </div>
+        <span class="pill pill-slate">${all.length} Locked Total</span>
+      </div>
+
+      <div class="history-toolbar">
+        <div class="filter-tabs" role="tablist">
+          ${[
+            ["all", "All"],
+            ["lecturer", "Lecturers"],
+            ["student", "Students"],
+            ["courserep", "Course Rep"],
+          ]
+            .map(
+              ([val, label]) =>
+                `<button type="button" class="filter-tab ${filter === val ? "active" : ""}" data-hist-filter="${val}" role="tab" aria-selected="${filter === val}">${label}</button>`
+            )
+            .join("")}
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="history-search" class="app-input" type="search" value="${esc(state.historySearch)}" placeholder="Search course, date, ID..." />
+        </div>
+      </div>
+
+      <div id="history-results">
+        ${
+          filtered.length
+            ? `<div class="record-grid">${filtered.map(renderRecordCardHTML).join("")}</div>`
+            : `
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              <h3>No records found</h3>
+              <p>${all.length ? "Try clearing your search or switching filter tabs." : "Once you verify a Lecturer, Student Attendance, or Course Rep record inside ABSU Uturu, it will appear locked here for PDF download."}</p>
+              <button type="button" class="btn btn-primary" data-nav="dashboard">Go to Dashboard</button>
+            </div>
+          `
+        }
+      </div>
+    `;
+
+    $$("[data-hist-filter]", main).forEach((tab) =>
+      tab.addEventListener("click", () => {
+        state.historyFilter = tab.dataset.histFilter;
+        renderHistoryView(main);
+      })
+    );
+
+    const searchInput = $("#history-search");
+    searchInput.addEventListener("input", () => {
+      state.historySearch = searchInput.value;
+      const resultsEl = $("#history-results");
+      const q = state.historySearch.trim().toLowerCase();
+      const next = all.filter((r) => {
+        if (state.historyFilter !== "all" && r.type !== state.historyFilter) return false;
+        if (!q) return true;
+        return [r.id, r.courseCode, r.courseTitle, r.department, r.level, r.date, r.userName, r.repRole]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+      resultsEl.innerHTML = next.length
+        ? `<div class="record-grid">${next.map(renderRecordCardHTML).join("")}</div>`
+        : `<div class="empty-state"><h3>No matching records</h3><p>Try a different keyword or date.</p></div>`;
+      bindRecordCardActions(resultsEl);
+    });
+
+    bindRecordCardActions(main);
+  }
+
+  /* ----------------------------------------------------------------------
+   * VIEW 6: Profile (Editable ONLY TWICE per academic session)
+   * ---------------------------------------------------------------------- */
+  function renderProfileView(main) {
+    const u = state.currentUser;
+    const used = getEditsUsedForSession(u);
+    const remaining = Math.max(0, MAX_PROFILE_EDITS_PER_SESSION - used);
+    const locked = remaining === 0;
+
+    main.innerHTML = `
+      <div class="view-header">
+        <div class="view-header-left">
+          <button type="button" class="back-btn" data-nav="dashboard">&larr; Back to Dashboard</button>
+          <h1 class="page-title">My Profile</h1>
+          <p class="page-subtitle">Your registration details are stored here. Profile updates are limited to twice per session.</p>
+        </div>
+        <span class="pill ${locked ? "pill-danger" : "pill-success"}">
+          ${remaining} / ${MAX_PROFILE_EDITS_PER_SESSION} updates left (${esc(u.session)})
+        </span>
+      </div>
+
+      <div class="neu-panel">
+        <div class="profile-banner">
+          <div class="profile-identity">
+            <div class="profile-avatar-lg">${esc(getInitials(u.name))}</div>
+            <div>
+              <h2 style="margin:0;font-size:20px;">${esc(u.name)}</h2>
+              <p style="margin:2px 0 0;color:var(--text-secondary);font-size:13px;">${esc(u.email)}</p>
+            </div>
+          </div>
+          <span class="pill pill-slate">Session ${esc(u.session)}</span>
+        </div>
+
+        ${
+          locked
+            ? `<div class="auth-alert error" style="margin-bottom:18px;">You have already used both (2) allowed profile updates for the ${esc(u.session)} session. Editing is now locked until a new session begins.</div>`
+            : `<div class="auth-alert success" style="margin-bottom:18px;">You can update your profile <strong>${remaining} more ${remaining === 1 ? "time" : "times"}</strong> during the ${esc(u.session)} academic session.</div>`
+        }
+
+        <form id="profile-form" class="form-grid" novalidate>
+          <div class="app-field span-2">
+            <label for="prof-name">Full Name(s)</label>
+            <input id="prof-name" class="app-input" type="text" value="${esc(u.name)}" ${locked ? "disabled" : ""} required />
+          </div>
+          <div class="app-field">
+            <label for="prof-email">School Portal Email (fixed identifier)</label>
+            <input id="prof-email" class="app-input" type="email" value="${esc(u.email)}" disabled />
+          </div>
+          <div class="app-field">
+            <label for="prof-session">Academic Session</label>
+            <select id="prof-session" class="app-select" ${locked ? "disabled" : ""}></select>
+          </div>
+          <div class="app-field">
+            <label for="prof-faculty">Faculty</label>
+            <select id="prof-faculty" class="app-select" ${locked ? "disabled" : ""}></select>
+          </div>
+          <div class="app-field">
+            <label for="prof-department">Department</label>
+            <select id="prof-department" class="app-select" ${locked ? "disabled" : ""}></select>
+          </div>
+          <div class="app-field">
+            <label for="prof-level">Level</label>
+            <select id="prof-level" class="app-select" ${locked ? "disabled" : ""}></select>
+          </div>
+          <div class="app-field">
+            <label for="prof-dob">Date of Birth</label>
+            <input id="prof-dob" class="app-input" type="date" value="${esc(u.dob)}" ${locked ? "disabled" : ""} />
+          </div>
+          <div class="app-field span-2">
+            <label for="prof-course-count">Courses for Semester</label>
+            <select id="prof-course-count" class="app-select" ${locked ? "disabled" : ""}></select>
+          </div>
+          <div class="span-2" style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
+            <button type="submit" class="btn btn-primary" ${locked ? "disabled" : ""}>
+              Save Profile Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    `;
+
+    populateSimpleSelect($("#prof-session"), DATA.sessions, "", u.session);
+    populateFacultySelect($("#prof-faculty"), u.faculty);
+    populateDeptSelect($("#prof-department"), u.faculty, u.department);
+    populateSimpleSelect($("#prof-level"), DATA.levels, "", u.level);
+    const counts = Array.from({ length: 15 }, (_, i) => ({
+      value: String(i + 1),
+      label: `${i + 1} ${i === 0 ? "Course" : "Courses"}`,
+    }));
+    populateSimpleSelect($("#prof-course-count"), counts, "", String(u.courseCount));
+
+    $("#prof-faculty").addEventListener("change", (e) => {
+      populateDeptSelect($("#prof-department"), e.target.value, "");
+    });
+
+    $("#profile-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (getEditsUsedForSession(state.currentUser) >= MAX_PROFILE_EDITS_PER_SESSION) {
+        toast("Maximum of 2 profile updates per session reached.", "error");
+        return;
+      }
+
+      const name = $("#prof-name").value.trim();
+      const session = $("#prof-session").value;
+      const faculty = $("#prof-faculty").value;
+      const department = $("#prof-department").value;
+      const level = $("#prof-level").value;
+      const dob = $("#prof-dob").value;
+      const courseCount = Number($("#prof-course-count").value);
+
+      if (!name || !session || !faculty || !department || !level || !dob || !courseCount) {
+        toast("Please complete all profile fields before saving.", "error");
+        return;
+      }
+
+      const users = getUsers();
+      const idx = users.findIndex((x) => x.email.toLowerCase() === u.email.toLowerCase());
+      if (idx === -1) return;
+
+      const updated = Object.assign({}, users[idx]);
+      const countsMap = Object.assign({}, updated.sessionEditCounts || {});
+      countsMap[updated.session] = (countsMap[updated.session] || 0) + 1;
+
+      updated.name = name;
+      updated.session = session;
+      updated.faculty = faculty;
+      updated.department = department;
+      updated.level = level;
+      updated.dob = dob;
+      updated.courseCount = courseCount;
+      updated.sessionEditCounts = countsMap;
+
+      users[idx] = updated;
+      saveUsers(users);
+      state.currentUser = updated;
+      updateHeaderUser();
+      toast("Profile updated and counted toward your session allowance.", "success");
+      renderProfileView(main);
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+   * VIEW 7: Settings Page (Includes Dark / Light Mode Toggle Button)
+   * ---------------------------------------------------------------------- */
+  function renderSettingsView(main) {
+    const u = state.currentUser;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const used = getEditsUsedForSession(u);
+
+    main.innerHTML = `
+      <div class="view-header">
+        <div class="view-header-left">
+          <button type="button" class="back-btn" data-nav="dashboard">&larr; Back to Dashboard</button>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Appearance preferences, campus verification checks, and session settings.</p>
+        </div>
+      </div>
+
+      <div class="neu-panel">
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>Dark / Light Mode</h4>
+            <p id="settings-theme-label">${isDark ? "Dark Mode active" : "Light Mode active"} &bull; Switch between bright neumorphic and cool dark slate.</p>
+          </div>
+          <button
+            type="button"
+            id="settings-theme-toggle"
+            class="toggle-switch"
+            role="switch"
+            aria-checked="${isDark ? "true" : "false"}"
+            aria-label="Toggle Dark or Light Mode"
+          ></button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>ABSU Uturu Campus Geofence</h4>
+            <p>Center: ${DATA.university.center.lat.toFixed(4)}°N, ${DATA.university.center.lng.toFixed(4)}°E &bull; Allowed radius: ${formatDistance(DATA.university.geofenceRadiusMeters)}</p>
+          </div>
+          <button type="button" id="test-gps-btn" class="btn btn-neu btn-sm">Check My Location</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>Profile Updates Remaining (${esc(u.session)})</h4>
+            <p>You can update your registration profile up to twice per academic session.</p>
+          </div>
+          <span class="pill ${used >= 2 ? "pill-danger" : "pill-success"}">${Math.max(0, 2 - used)} left</span>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>Sign Out</h4>
+            <p>Signed in as <strong>${esc(u.email)}</strong></p>
+          </div>
+          <button type="button" id="settings-logout-btn" class="btn btn-danger btn-sm">Logout</button>
+        </div>
+      </div>
+    `;
+
+    $("#settings-theme-toggle").addEventListener("click", toggleTheme);
+    $("#settings-logout-btn").addEventListener("click", handleLogout);
+    $("#test-gps-btn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        toast("Geolocation is not supported in this browser.", "error");
+        return;
+      }
+      toast("Checking your GPS distance from ABSU Uturu...", "info");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const d = haversineMeters(
+            pos.coords.latitude,
+            pos.coords.longitude,
+            DATA.university.center.lat,
+            DATA.university.center.lng
+          );
+          const inside = d <= DATA.university.geofenceRadiusMeters;
+          toast(
+            inside
+              ? `Inside ABSU Uturu (${formatDistance(d)} from center).`
+              : `Outside ABSU Uturu (${formatDistance(d)} from center).`,
+            inside ? "success" : "warning"
+          );
+        },
+        () => toast("Could not access location. Please allow location permission.", "error"),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+   * VIEW 8: About Page
+   * ---------------------------------------------------------------------- */
+  function renderAboutView(main) {
+    main.innerHTML = `
+      <div class="view-header">
+        <div class="view-header-left">
+          <button type="button" class="back-btn" data-nav="dashboard">&larr; Back to Dashboard</button>
+          <h1 class="page-title">About Attendance Order</h1>
+          <p class="page-subtitle">Official digital attendance verification system for Abia State University, Uturu.</p>
+        </div>
+      </div>
+
+      <div class="neu-panel">
+        <h3 class="section-heading">How It Works</h3>
+        <ul class="steps-list">
+          <li class="step-row">
+            <span class="step-num">L</span>
+            <div>
+              <strong>Lecturers Module</strong>
+              <span>Lecturers enter the date, course, department, level, and digital signature. Verification scans GPS location inside Abia State University, Uturu first, then captures and scans a live photo.</span>
+            </div>
+          </li>
+          <li class="step-row">
+            <span class="step-num">S</span>
+            <div>
+              <strong>Student Attendance Module</strong>
+              <span>Students enter course code, course name, and signature. Verification opens the camera first to capture and scan their photo, then confirms they are physically inside ABSU Uturu.</span>
+            </div>
+          </li>
+          <li class="step-row">
+            <span class="step-num">C</span>
+            <div>
+              <strong>Course Rep / Assistant Course Rep Module</strong>
+              <span>Course reps schedule the day's courses and return at the end of the day to tick off lecturers who attended. Once verified and locked, the daily order cannot be altered again.</span>
+            </div>
+          </li>
+          <li class="step-row">
+            <span class="step-num">H</span>
+            <div>
+              <strong>Immutable History &amp; PDF Download</strong>
+              <span>Every verified record is sealed with coordinates, timestamp, photo, signature, and a SHA-256 integrity hash, and can be downloaded as a genuine PDF document at any time.</span>
+            </div>
+          </li>
+        </ul>
+
+        <div style="margin-top:20px;padding:14px 16px;border-radius:14px;background:var(--surface-inset);box-shadow:var(--neu-in-sm);font-size:12.5px;color:var(--text-secondary);">
+          <strong>Prototype Notice:</strong> User accounts, profile edit counters, drafts, and verified attendance records are currently stored locally in your browser (<code>localStorage</code>) with zero external server uploads. A backend database can be connected in a future update.
+        </div>
+      </div>
+    `;
+  }
+
+  /* ----------------------------------------------------------------------
+   * Global Event Delegation & Bootstrap
+   * ---------------------------------------------------------------------- */
+  function bindGlobalEvents() {
+    // Theme button on Auth screens
+    $("#auth-theme-btn").addEventListener("click", toggleTheme);
+
+    // Switch Login <-> Register
+    $("#go-register-btn").addEventListener("click", showRegisterView);
+    $("#go-login-btn").addEventListener("click", showLoginView);
+
+    // Forgot Password info modal
+    $("#forgot-pw-btn").addEventListener("click", () => {
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">Forgot Password</h3>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+        </div>
+        <p style="margin:0;color:var(--text-secondary);font-size:13.5px;line-height:1.55;">
+          Accounts in this local preview are saved on this device using your Abia State University school portal email. If you need a new password, you can register with another email or contact the ABSU ICT portal desk once connected to the university server.
+        </p>
+        <div style="margin-top:18px;text-align:right;">
+          <button type="button" class="btn btn-primary" data-close-modal>Got it</button>
+        </div>
+      `);
+    });
+
+    // Show/hide password buttons
+    $$("[data-toggle-pw]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.togglePw);
+        if (!input) return;
+        input.type = input.type === "password" ? "text" : "password";
+      });
+    });
+
+    // Auth form submissions
+    $("#login-form").addEventListener("submit", handleLoginSubmit);
+    $("#register-form").addEventListener("submit", handleRegisterSubmit);
+
+    // Dropdown menu toggle
+    $("#menu-dropdown-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const dd = $("#menu-dropdown");
+      const open = dd.classList.contains("hidden");
+      dd.classList.toggle("hidden", !open);
+      $("#menu-dropdown-btn").setAttribute("aria-expanded", String(open));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".dropdown-wrap")) {
+        closeDropdown();
+      }
+    });
+
+    $("#menu-logout-btn").addEventListener("click", handleLogout);
+
+    // Delegated data-nav navigation across app shell
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-nav]");
+      if (target && state.currentUser) {
+        e.preventDefault();
+        navigate(target.dataset.nav);
+      }
+    });
+  }
+
+  function init() {
+    const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "light";
+    applyTheme(savedTheme);
+    initAuthFormOptions();
+    bindGlobalEvents();
+
+    // Auto-restore logged-in user session
+    const currentEmail = loadJSON(STORAGE_KEYS.CURRENT, null);
+    if (currentEmail) {
+      const match = getUsers().find(
+        (u) => u.email.toLowerCase() === String(currentEmail).toLowerCase()
+      );
+      if (match) {
+        state.currentUser = match;
+        enterApp();
+        return;
+      }
+    }
+    showLoginView();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
