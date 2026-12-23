@@ -143,9 +143,9 @@
 
       strokeRect(20, 20, pageW - 40, pageH - 40, 1, 0.78, 0.83, 0.89);
 
-      // Header Banner (deep slate-navy matching ABSU Attendance Order theme)
+      
       fillRect(margin, pageH - 122, contentW, 80, 0.14, 0.22, 0.31);
-      // Thin accent bar at bottom of banner
+      
       fillRect(margin, pageH - 126, contentW, 4, 0.21, 0.52, 0.44);
 
       pushText(margin + 20, pageH - 70, "ABIA STATE UNIVERSITY, UTURU", 16, "F2", 1, 1, 1);
